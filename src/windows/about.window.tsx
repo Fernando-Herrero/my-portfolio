@@ -14,7 +14,7 @@ export function AboutWindow() {
 			<Text as="p">
 				Entonces encontré la programación y dejé de dar vueltas. Por primera
 				vez, trabajar no me costaba. Todavía hoy, muchas veces, lo siento como
-				un hobby más. Tardé en llegar, pero esta es mi vocación.
+				un hobby más. Tardé en llegar, pero ya estoy aquí.
 			</Text>
 			<Text as="p">
 				LogPose salió de esas ganas. Me hice una pregunta muy sencilla: ¿y si
