@@ -4,7 +4,7 @@ Los nombres (Escritorio, Ventana, Barra, Arranque) están definidos en `CONTEXT.
 
 ## Ventanas
 
-Hola, LogPose, Proyectos, Experiencia, Sobre mí y Contacto.
+Hola, LogPose, Proyectos, Experiencia, Tecnologías, Sobre mí y Contacto.
 
 - Cada ventana es una `section` con título y enlace propio. No se usa `Dialog`: bloquea el resto de la página.
 - Arrastrar es opcional. Todo se puede hacer con clic y con teclado.

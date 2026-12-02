@@ -6,9 +6,9 @@ import { ThemeProvider } from "next-themes";
 import type { PropsWithChildren } from "react";
 
 export const metadata: Metadata = {
-	title: "Fernando Herrero · Desarrollador frontend",
+	title: "Fernando Herrero · Desarrollador full stack",
 	description:
-		"Portfolio de Fernando Herrero, desarrollador frontend. React, Next.js y TypeScript.",
+		"Portfolio de Fernando Herrero, desarrollador full stack. React, Next.js, TypeScript y NestJS.",
 };
 
 export default function RootLayout({ children }: PropsWithChildren) {
