@@ -1,6 +1,6 @@
 "use client";
 
-import { XIcon } from "@phosphor-icons/react";
+import { FloppyDiskIcon, XIcon } from "@phosphor-icons/react";
 import { Flex, Heading, IconButton } from "@radix-ui/themes";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
@@ -33,7 +33,13 @@ export function Desktop() {
 		<Flex direction="column" className="h-dvh">
 			<Flex justify="between" align="center" gap="4" p="4" asChild>
 				<header>
-					<Heading as="h1" size="5">
+					<Heading as="h1" size="5" className="flex items-center gap-2">
+						<FloppyDiskIcon
+							aria-hidden
+							size={32}
+							weight="duotone"
+							className="text-iris-11"
+						/>
 						Fernando Herrero
 					</Heading>
 					<ThemeToggle />
@@ -41,7 +47,7 @@ export function Desktop() {
 			</Flex>
 
 			<main className="relative mx-4 min-h-0 flex-1">
-				{WINDOWS.map(({ slug, title, Content }, index) => {
+				{WINDOWS.map(({ slug, title, place, Content }) => {
 					if (!opened.includes(slug)) return null;
 					const isActive = slug === active;
 
@@ -49,10 +55,11 @@ export function Desktop() {
 						<Window
 							key={slug}
 							// En móvil solo se ve la de delante, a todo el ancho.
-							className={`absolute inset-x-0 max-h-full sm:top-(--top) sm:right-auto sm:left-(--left) sm:max-h-[calc(100%-var(--top))] sm:w-160 sm:max-w-[calc(100%-var(--left))] ${isActive ? "" : "max-sm:hidden"}`}
+							className={`absolute inset-x-0 max-h-full sm:top-(--y) sm:right-auto sm:left-(--x) sm:w-160 sm:max-w-full sm:-translate-x-(--x) sm:-translate-y-(--y) ${isActive ? "" : "max-sm:hidden"}`}
 							style={{
-								"--top": `${index * 2.5}rem`,
-								"--left": `${index * 8}%`,
+								// 0 % y 100 % son los bordes: así ninguna se sale de la pantalla.
+								"--x": place.x,
+								"--y": place.y,
 								zIndex: opened.indexOf(slug),
 							}}
 							isActive={isActive}

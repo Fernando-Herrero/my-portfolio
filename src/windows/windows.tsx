@@ -11,17 +11,31 @@ import { HelloWindow } from "./hello.window";
 import { TechnologiesWindow } from "./technologies.window";
 
 export const WINDOWS = [
-	{ slug: "", title: "Hola", Icon: HandWavingIcon, Content: HelloWindow },
-	{ slug: "sobre-mi", title: "Sobre mí", Icon: UserIcon, Content: AboutWindow },
+	{
+		slug: "",
+		title: "Hola",
+		place: { x: "50%", y: "50%" },
+		Icon: HandWavingIcon,
+		Content: HelloWindow,
+	},
+	{
+		slug: "sobre-mi",
+		title: "Sobre mí",
+		place: { x: "0%", y: "0%" },
+		Icon: UserIcon,
+		Content: AboutWindow,
+	},
 	{
 		slug: "experiencia",
 		title: "Experiencia",
+		place: { x: "100%", y: "0%" },
 		Icon: BriefcaseIcon,
 		Content: ExperienceWindow,
 	},
 	{
 		slug: "tecnologias",
 		title: "Tecnologías",
+		place: { x: "0%", y: "100%" },
 		Icon: CodeIcon,
 		Content: TechnologiesWindow,
 	},
