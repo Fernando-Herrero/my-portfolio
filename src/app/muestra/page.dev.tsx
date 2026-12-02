@@ -8,12 +8,9 @@ import {
 	IconButton,
 	Text,
 } from "@radix-ui/themes";
-import { VT323 } from "next/font/google";
 
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Window } from "@/components/window";
-
-const pixelFont = VT323({ weight: "400", subsets: ["latin"] });
 
 const COLORS = [
 	{ name: "Fondo", value: "var(--desktop)" },
@@ -22,13 +19,6 @@ const COLORS = [
 	{ name: "Enlace", value: "var(--iris-11)" },
 	{ name: "Texto", value: "var(--gray-12)" },
 	{ name: "Texto suave", value: "var(--gray-11)" },
-];
-
-const BOOT_LINES = [
-	"React, TypeScript, Next.js: correcto",
-	"LogPose: cargado",
-	"1994 ... 2026",
-	"Pulsa para empezar",
 ];
 
 export default function SamplePage() {
@@ -87,13 +77,9 @@ export default function SamplePage() {
 					</Window>
 
 					<Window title="Arranque">
-						<ul
-							className={`${pixelFont.className} bg-black p-4 text-2xl text-white`}
-						>
-							{BOOT_LINES.map((line) => (
-								<li key={line}>&gt; {line}</li>
-							))}
-						</ul>
+						<Button variant="outline" asChild>
+							<a href="/?arranque">Ver el arranque</a>
+						</Button>
 					</Window>
 				</Flex>
 			</main>

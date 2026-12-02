@@ -1,0 +1,53 @@
+@property --year {
+	syntax: "<integer>";
+	inherits: false;
+	initial-value: 2026;
+}
+
+html:has(.boot[open]) {
+	overflow: hidden;
+}
+
+/* Al acabar, el script cierra el arranque. */
+.boot {
+	animation: wait 8s;
+}
+
+/* `visibility` y no `opacity`: lo que aún no se ve tampoco recibe el foco. */
+.line,
+.year {
+	animation: appear 0s 0.4s both;
+}
+
+.line:nth-child(2) {
+	animation-delay: 1.3s;
+}
+
+.year {
+	animation-delay: 2.2s;
+}
+
+.year::after {
+	counter-reset: year var(--year);
+	content: counter(year);
+	animation: count 2.5s 2.4s ease-in-out both;
+}
+
+.line:nth-child(4) {
+	animation-delay: 5.2s;
+}
+
+@keyframes wait {
+}
+
+@keyframes appear {
+	from {
+		visibility: hidden;
+	}
+}
+
+@keyframes count {
+	from {
+		--year: 1994;
+	}
+}

@@ -23,7 +23,7 @@ Hola, LogPose, Proyectos, Experiencia, Tecnologías, Sobre mí y Contacto.
 2. Los años pasan de 1994 a 2026.
 3. «Pulsa para empezar». Entra solo si nadie pulsa.
 
-Sale en la primera visita, se puede saltar y no tiene sonido. No usa logos ni música ajenos.
+Sale en la primera visita, se puede saltar y no tiene sonido. No sale si el ordenador tiene activado «reducir movimiento». `/?arranque` lo repite. No usa logos ni música ajenos.
 
 ## Contacto
 
