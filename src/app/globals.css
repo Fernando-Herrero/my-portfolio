@@ -1,0 +1,17 @@
+@import "tw-preset-radix";
+
+:root {
+	--desktop: var(--gray-5);
+	--window: var(--gray-1);
+}
+
+.dark {
+	--desktop: var(--gray-2);
+	--window: var(--gray-3);
+}
+
+/* Trama de puntos de los escritorios antiguos */
+.desktop {
+	background: radial-gradient(var(--gray-a5) 1px, transparent 1px) 0 0 / 6px 6px
+		var(--desktop);
+}
