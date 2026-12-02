@@ -13,6 +13,15 @@ html:has(.boot[open]) {
 	animation: wait 8s;
 }
 
+/* Marco de píxeles: cuatro sombras rectas dejan las esquinas vacías. */
+.frame {
+	box-shadow:
+		0 -6px white,
+		0 6px white,
+		-6px 0 white,
+		6px 0 white;
+}
+
 /* `visibility` y no `opacity`: lo que aún no se ve tampoco recibe el foco. */
 .line,
 .year {
