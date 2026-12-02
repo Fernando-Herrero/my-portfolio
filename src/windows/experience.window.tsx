@@ -1,7 +1,5 @@
 import { Flex, Heading, Text } from "@radix-ui/themes";
 
-import { Window } from "@/components/window";
-
 const JOBS = [
 	{
 		company: "Minsait (Indra)",
@@ -50,33 +48,31 @@ const JOBS = [
 
 export function ExperienceWindow() {
 	return (
-		<Window title="Experiencia">
-			<Flex direction="column" gap="5" asChild>
-				<ol>
-					{JOBS.map(({ company, position, dates, summary, highlights }) => (
-						<li key={company}>
-							<Heading as="h3" size="4">
-								{position} · {company}
-							</Heading>
-							<Text as="p" size="2" color="gray" mb="2">
-								{dates}
+		<Flex direction="column" gap="5" asChild>
+			<ol>
+				{JOBS.map(({ company, position, dates, summary, highlights }) => (
+					<li key={company}>
+						<Heading as="h3" size="4">
+							{position} · {company}
+						</Heading>
+						<Text as="p" size="2" color="gray" mb="2">
+							{dates}
+						</Text>
+						{summary && (
+							<Text as="p" mb="2">
+								{summary}
 							</Text>
-							{summary && (
-								<Text as="p" mb="2">
-									{summary}
-								</Text>
-							)}
-							{highlights.length > 0 && (
-								<ul className="list-disc space-y-1 pl-5">
-									{highlights.map((highlight) => (
-										<li key={highlight}>{highlight}</li>
-									))}
-								</ul>
-							)}
-						</li>
-					))}
-				</ol>
-			</Flex>
-		</Window>
+						)}
+						{highlights.length > 0 && (
+							<ul className="list-disc space-y-1 pl-5">
+								{highlights.map((highlight) => (
+									<li key={highlight}>{highlight}</li>
+								))}
+							</ul>
+						)}
+					</li>
+				))}
+			</ol>
+		</Flex>
 	);
 }

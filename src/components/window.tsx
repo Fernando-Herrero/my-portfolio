@@ -1,25 +1,55 @@
 import { Flex, Heading } from "@radix-ui/themes";
-import { type PropsWithChildren, useId } from "react";
+import {
+	type CSSProperties,
+	type PropsWithChildren,
+	type ReactNode,
+	useId,
+} from "react";
 
-type WindowProps = PropsWithChildren<{ title: string }>;
+type WindowProps = PropsWithChildren<{
+	title: ReactNode;
+	action?: ReactNode;
+	isActive?: boolean;
+	className?: string;
+	style?: CSSProperties & Record<`--${string}`, string>;
+}>;
 
-export function Window({ title, children }: WindowProps) {
+export function Window({
+	title,
+	action,
+	isActive = true,
+	className = "",
+	style,
+	children,
+}: WindowProps) {
 	const titleId = useId();
 
 	return (
 		<section
 			aria-labelledby={titleId}
-			className="border border-gray-8 bg-(--window) shadow-[4px_4px_0_var(--gray-a5)]"
+			className={`flex flex-col border border-gray-8 bg-(--window) shadow-[4px_4px_0_var(--gray-a5)] ${className}`}
+			style={style}
 		>
-			<Heading
-				id={titleId}
-				as="h2"
-				size="2"
-				className="bg-iris-9 px-3 py-2 text-white"
+			<Flex
+				justify="between"
+				align="center"
+				px="3"
+				py="2"
+				className={`text-white ${isActive ? "bg-iris-9" : "bg-gray-11 dark:bg-gray-8"}`}
 			>
-				{title}
-			</Heading>
-			<Flex direction="column" gap="4" p="5">
+				<Heading id={titleId} as="h2" size="2">
+					{title}
+				</Heading>
+				{action}
+			</Flex>
+			<Flex
+				direction="column"
+				gap="4"
+				p="5"
+				className="min-h-0 overflow-y-auto"
+				// Con teclado también se puede bajar por una ventana larga.
+				tabIndex={isActive ? 0 : undefined}
+			>
 				{children}
 			</Flex>
 		</section>

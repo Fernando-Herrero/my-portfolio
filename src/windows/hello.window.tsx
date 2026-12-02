@@ -1,10 +1,8 @@
 import { Button, Flex, Text } from "@radix-ui/themes";
 
-import { Window } from "@/components/window";
-
 export function HelloWindow() {
 	return (
-		<Window title="Hola">
+		<>
 			<Text as="p" size={{ initial: "7", sm: "8" }} weight="bold">
 				Cuando no tenía rumbo, encontré la programación.
 			</Text>
@@ -25,6 +23,6 @@ export function HelloWindow() {
 					</a>
 				</Button>
 			</Flex>
-		</Window>
+		</>
 	);
 }

@@ -1,10 +1,8 @@
 import { Text } from "@radix-ui/themes";
 
-import { Window } from "@/components/window";
-
 export function AboutWindow() {
 	return (
-		<Window title="Sobre mí">
+		<>
 			<Text as="p">
 				Nunca supe qué quería hacer con mi vida. Probé con el deporte, luego con
 				la nutrición, y un día hice la maleta y me fui a Manchester, donde viví
@@ -25,6 +23,6 @@ export function AboutWindow() {
 				Y si no estoy delante de una pantalla, estaré entrenando o jugando al
 				fútbol.
 			</Text>
-		</Window>
+		</>
 	);
 }

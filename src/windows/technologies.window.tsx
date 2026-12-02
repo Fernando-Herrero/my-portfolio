@@ -1,7 +1,5 @@
 import { DataList } from "@radix-ui/themes";
 
-import { Window } from "@/components/window";
-
 const SKILLS = [
 	{
 		label: "Frontend",
@@ -21,15 +19,13 @@ const SKILLS = [
 
 export function TechnologiesWindow() {
 	return (
-		<Window title="Tecnologías">
-			<DataList.Root orientation={{ initial: "vertical", sm: "horizontal" }}>
-				{SKILLS.map(({ label, details }) => (
-					<DataList.Item key={label}>
-						<DataList.Label>{label}</DataList.Label>
-						<DataList.Value>{details}</DataList.Value>
-					</DataList.Item>
-				))}
-			</DataList.Root>
-		</Window>
+		<DataList.Root orientation={{ initial: "vertical", sm: "horizontal" }}>
+			{SKILLS.map(({ label, details }) => (
+				<DataList.Item key={label}>
+					<DataList.Label>{label}</DataList.Label>
+					<DataList.Value>{details}</DataList.Value>
+				</DataList.Item>
+			))}
+		</DataList.Root>
 	);
 }
