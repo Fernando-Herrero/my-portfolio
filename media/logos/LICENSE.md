@@ -1,3 +1,5 @@
+> Vale solo para los logos de simple-icons: todos menos `bullmq.png`, `orpc.svg`, `playwright.svg` y `testcontainers.svg`.
+
 # CC0 1.0 Universal
 
 ## Statement of Purpose
