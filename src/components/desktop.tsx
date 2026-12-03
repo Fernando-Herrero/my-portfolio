@@ -8,6 +8,7 @@ import { type PointerEvent, useLayoutEffect, useState } from "react";
 
 import { NameButton } from "@/components/name-button";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { useTiling } from "@/components/use-tiling";
 import { Window } from "@/components/window";
 import { zoomRects } from "@/components/zoom-rects";
 import { WINDOWS } from "@/windows/windows";
@@ -18,6 +19,7 @@ function drag(
 	down: PointerEvent<HTMLElement>,
 	target: Element,
 	onMove: (place: Place) => void,
+	onDrop: () => void,
 ) {
 	const bar = down.currentTarget;
 	const box = bar.closest("section")?.getBoundingClientRect();
@@ -46,7 +48,10 @@ function drag(
 	bar.addEventListener("pointermove", move);
 	bar.addEventListener(
 		"lostpointercapture",
-		() => bar.removeEventListener("pointermove", move),
+		() => {
+			bar.removeEventListener("pointermove", move);
+			onDrop();
+		},
 		{ once: true },
 	);
 }
@@ -59,6 +64,10 @@ export function Desktop() {
 	const [lastActive, setLastActive] = useState(active);
 	const [moved, setMoved] = useState<Record<string, Place>>({});
 	const [zoomed, setZoomed] = useState<string>();
+	const [dragged, setDragged] = useState<string>();
+	const { mainRef, tiles } = useTiling(opened, moved, dragged, () =>
+		setZoomed(undefined),
+	);
 
 	const raise = (raised: string) =>
 		setOpened([...opened.filter((slug) => slug !== raised), raised]);
@@ -71,13 +80,16 @@ export function Desktop() {
 		raise(active);
 	}
 
-	// Antes de pintar: la ventana no llega a verse sin el marco.
+	const zoomedTile = zoomed && tiles[zoomed];
+	// Antes de pintar: la ventana no llega a verse sin el marco. Se repite al encajarla: cambia de sitio.
 	useLayoutEffect(() => {
 		const link = `a[href="/${zoomed}"]`;
 		const icon = document.querySelector(`nav ${link} svg`);
-		const section = document.querySelector(`main ${link}`)?.closest("section");
+		const section = document
+			.querySelector(`main h2 ${link}`)
+			?.closest("section");
 		if (zoomed && icon && section) return zoomRects(icon, section);
-	}, [zoomed]);
+	}, [zoomed, zoomedTile]);
 
 	const close = (closed: string) => {
 		const rest = opened.filter((slug) => slug !== closed);
@@ -104,19 +116,25 @@ export function Desktop() {
 				</header>
 			</Flex>
 
-			<main className="relative isolate mx-4 min-h-0 flex-1">
+			<main ref={mainRef} className="relative isolate mx-4 min-h-0 flex-1">
 				{WINDOWS.map(({ slug, title, place, Content }) => {
 					if (!opened.includes(slug)) return null;
 					const isActive = slug === active;
 					const order = opened.indexOf(slug);
-					const { x, y } = moved[slug] ?? place;
+					const tile = tiles[slug] && {
+						x: `${tiles[slug].x}px`,
+						y: `${tiles[slug].y}px`,
+					};
+					const spot = slug === dragged ? moved[slug] : tile;
+					const { x, y } = spot ?? place;
 
 					return (
 						<Window
 							key={slug}
 							// En móvil, a todo el ancho y escalonadas: de las de detrás asoma el título con su X.
 							// Si es muy estrecho, solo la de delante: a las demás se llega desde la barra.
-							className={`absolute inset-x-0 top-(--step) max-h-[calc(100%-var(--step))] narrow:top-0 narrow:max-h-full sm:max-h-full sm:top-(--y) sm:right-auto sm:left-(--x) sm:w-160 sm:max-w-full ${moved[slug] ? "" : "sm:-translate-x-(--x) sm:-translate-y-(--y)"} ${isActive ? "" : "max-sm:h-16 narrow:hidden"}`}
+							// Al apartarse se desliza. La recién abierta y la que se arrastra, no.
+							className={`absolute inset-x-0 top-(--step) max-h-[calc(100%-var(--step))] narrow:top-0 narrow:max-h-full sm:max-h-full sm:top-(--y) sm:right-auto sm:left-(--x) sm:w-160 sm:max-w-full lg:w-154 ${slug === dragged || slug === zoomed ? "" : "motion-safe:sm:transition-[left,top,translate] motion-safe:sm:duration-300"} ${spot ? "" : "sm:-translate-x-(--x) sm:-translate-y-(--y)"} ${isActive ? "" : "max-sm:h-16 narrow:hidden"}`}
 							style={{
 								// 0 % y 100 % son los bordes: así ninguna se sale de la pantalla.
 								"--x": x,
@@ -133,8 +151,15 @@ export function Desktop() {
 								// Con el dedo las ventanas no se mueven.
 								if (event.pointerType === "touch") return;
 								raise(slug);
-								drag(event, event.target, (place) =>
-									setMoved((all) => ({ ...all, [slug]: place })),
+								drag(
+									event,
+									event.target,
+									(place) => {
+										setMoved((all) => ({ ...all, [slug]: place }));
+										setDragged(slug);
+										setZoomed(undefined);
+									},
+									() => setDragged(undefined),
 								);
 							}}
 							title={

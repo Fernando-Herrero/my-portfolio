@@ -1,6 +1,7 @@
 import {
 	BriefcaseIcon,
 	CodeIcon,
+	CompassIcon,
 	HandWavingIcon,
 	UserIcon,
 } from "@phosphor-icons/react/dist/ssr";
@@ -8,6 +9,7 @@ import {
 import { AboutWindow } from "./about.window";
 import { ExperienceWindow } from "./experience.window";
 import { HelloWindow } from "./hello.window";
+import { LogPoseWindow } from "./logpose.window";
 import { TechnologiesWindow } from "./technologies.window";
 
 export const WINDOWS = [
@@ -19,6 +21,13 @@ export const WINDOWS = [
 		place: { x: "50%", y: "50%" },
 		Icon: HandWavingIcon,
 		Content: HelloWindow,
+	},
+	{
+		slug: "logpose",
+		title: "LogPose",
+		place: { x: "100%", y: "100%" },
+		Icon: CompassIcon,
+		Content: LogPoseWindow,
 	},
 	{
 		slug: "sobre-mi",

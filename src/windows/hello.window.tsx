@@ -1,7 +1,5 @@
 import { Button, Flex, Text } from "@radix-ui/themes";
-
-// El mar del fondo (`sea-logpose.ts`) también lleva aquí.
-export const LOGPOSE_URL = "https://onepiece-final-project-web.vercel.app";
+import Link from "next/link";
 
 export function HelloWindow() {
 	return (
@@ -21,13 +19,13 @@ export function HelloWindow() {
 					<a href="mailto:herrerofernando.94@gmail.com">Escríbeme</a>
 				</Button>
 				<Button size={{ initial: "3", sm: "2" }} variant="outline" asChild>
-					<a
-						// Late cuando el barco llega al faro (`sea.module.css`).
+					<Link
+						// Pone rumbo al faro (`sea-logpose.ts`) y late al llegar (`sea.module.css`).
 						data-logpose
-						href={LOGPOSE_URL}
+						href="/logpose"
 					>
 						Ver LogPose
-					</a>
+					</Link>
 				</Button>
 			</Flex>
 		</>

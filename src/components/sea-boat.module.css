@@ -61,7 +61,6 @@
 		transition: translate 3s ease-in-out;
 	}
 
-	/* Llega antes de que se abra el enlace (`DELAY` en `sea-logpose.ts`). */
 	[data-course="bound"] .boat {
 		transition-duration: 1.2s;
 	}
