@@ -1,7 +1,7 @@
 "use client";
 
-import { XIcon } from "@phosphor-icons/react";
-import { Flex, Heading, IconButton } from "@radix-ui/themes";
+import { EnvelopeSimpleIcon, XIcon } from "@phosphor-icons/react";
+import { Button, Flex, Heading, IconButton } from "@radix-ui/themes";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { type PointerEvent, useLayoutEffect, useState } from "react";
@@ -84,7 +84,7 @@ export function Desktop() {
 	// Antes de pintar: la ventana no llega a verse sin el marco. Se repite al encajarla: cambia de sitio.
 	useLayoutEffect(() => {
 		const link = `a[href="/${zoomed}"]`;
-		const icon = document.querySelector(`nav ${link} svg`);
+		const icon = document.querySelector(`:is(header, nav) ${link} svg`);
 		const section = document
 			.querySelector(`main h2 ${link}`)
 			?.closest("section");
@@ -112,7 +112,21 @@ export function Desktop() {
 					<Heading as="h1" size="5">
 						<NameButton />
 					</Heading>
-					<ThemeToggle />
+					<Flex align="center" gap="4">
+						<Button variant="outline" color="gray" asChild>
+							<Link
+								href="/contacto"
+								aria-current={active === "contacto" ? "page" : undefined}
+								// El dedo acierta en 44 px, aunque el dibujo sea menor.
+								// Si no cabe, se llega con «Escríbeme», en «Hola».
+								className="relative narrow:hidden before:absolute before:-inset-1.5 aria-[current]:bg-iris-9 aria-[current]:text-white"
+							>
+								<EnvelopeSimpleIcon aria-hidden />
+								<span className="max-sm:sr-only">Contacto</span>
+							</Link>
+						</Button>
+						<ThemeToggle />
+					</Flex>
 				</header>
 			</Flex>
 
@@ -199,23 +213,26 @@ export function Desktop() {
 						// Con la letra grande pasa a otra fila en vez de salirse.
 						className="flex flex-wrap justify-center border border-gray-8 bg-(--window)"
 					>
-						{WINDOWS.map(({ slug, title, label, Icon }, index) => (
-							<li
-								key={slug}
-								// Tras el arranque salen uno a uno (los oculta `boot.module.css`).
-								className="transition-opacity duration-0"
-								style={{ transitionDelay: `${index * 60}ms` }}
-							>
-								<Link
-									href={`/${slug}`}
-									aria-current={slug === active ? "page" : undefined}
-									className="flex flex-col items-center gap-1 px-3 py-2 max-sm:py-2.5 short:flex-row text-xs whitespace-nowrap hover:bg-gray-4 aria-[current]:bg-iris-9 aria-[current]:text-white"
-								>
-									<Icon aria-hidden size={24} />
-									<span className="max-sm:sr-only">{label ?? title}</span>
-								</Link>
-							</li>
-						))}
+						{WINDOWS.map(
+							({ slug, title, label, Icon }, index) =>
+								Icon && (
+									<li
+										key={slug}
+										// Tras el arranque salen uno a uno (los oculta `boot.module.css`).
+										className="transition-opacity duration-0"
+										style={{ transitionDelay: `${index * 60}ms` }}
+									>
+										<Link
+											href={`/${slug}`}
+											aria-current={slug === active ? "page" : undefined}
+											className="flex flex-col items-center gap-1 px-3 py-2 max-sm:py-2.5 short:flex-row text-xs whitespace-nowrap hover:bg-gray-4 aria-[current]:bg-iris-9 aria-[current]:text-white"
+										>
+											<Icon aria-hidden size={24} />
+											<span className="max-sm:sr-only">{label ?? title}</span>
+										</Link>
+									</li>
+								),
+						)}
 					</ul>
 				</nav>
 			</Flex>

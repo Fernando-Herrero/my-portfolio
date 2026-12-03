@@ -16,7 +16,7 @@ export function HelloWindow() {
 			</Text>
 			<Flex gap="3" wrap="wrap">
 				<Button size={{ initial: "3", sm: "2" }} asChild>
-					<a href="mailto:herrerofernando.94@gmail.com">Escríbeme</a>
+					<Link href="/contacto">Escríbeme</Link>
 				</Button>
 				<Button size={{ initial: "3", sm: "2" }} variant="outline" asChild>
 					<Link

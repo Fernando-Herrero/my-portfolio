@@ -8,6 +8,7 @@ import {
 } from "@phosphor-icons/react/dist/ssr";
 
 import { AboutWindow } from "./about.window";
+import { ContactWindow } from "./contact.window";
 import { ExperienceWindow } from "./experience.window";
 import { HelloWindow } from "./hello.window";
 import { LogPoseWindow } from "./logpose.window";
@@ -60,5 +61,12 @@ export const WINDOWS = [
 		place: { x: "0%", y: "100%" },
 		Icon: CodeIcon,
 		Content: TechnologiesWindow,
+	},
+	{
+		slug: "contacto",
+		title: "Contacto",
+		place: { x: "50%", y: "50%" },
+		// Sin icono: no sale en la barra, se abre desde la cabecera.
+		Content: ContactWindow,
 	},
 ];

@@ -11,7 +11,7 @@ Hola, LogPose, Proyectos, Experiencia, Tecnologías, Sobre mí y Contacto.
 - Arrastrar es opcional. Todo se puede hacer con clic y con teclado.
 - En móvil vertical van escalonadas: de las de detrás solo se ve el título, con su X, y la barra se queda en iconos. Si la pantalla es muy estrecha (letra al 150 %) o el móvil está tumbado, solo se ve la de delante.
 - LogPose tiene más peso que cualquier otro proyecto.
-- Proyectos es la máquina del tiempo, sin años, de los primeros proyectos a LogPose. Todas las fichas son iguales y van en cuadrícula, en este orden: los clones de Netflix, Trello, Mozilla, Polymer y El Tiempo, Cook, Michelin (en grupo), Marvel, CV online, LogPose antiguo (sin enlace), Mobile Shop y LogPose, que abre su ventana. La ventana es más ancha que las demás; caben de una a cuatro columnas.
+- Proyectos es la máquina del tiempo, sin años, de los primeros proyectos a LogPose. Todas las fichas son iguales y van en cuadrícula, en este orden: los clones de Netflix, Trello, Mozilla, Polymer y El Tiempo, Cook, Michelin (en grupo), Marvel, CV online, LogPose antiguo (sin enlace), Mobile Shop y LogPose, que abre su ventana. La ventana es más ancha que las demás; caben de una a cuatro columnas. Al señalar una ficha o llegar con el teclado, sube y la marcan unas esquinas, como al elegir personaje en un videojuego.
 
 ## Aspecto
 
@@ -38,6 +38,11 @@ El sonido es un módem conectándose, generado con Web Audio y sin grabaciones. 
 ## Contacto
 
 Correo y formulario con Netlify Forms, filtro de spam y aviso de privacidad. El teléfono no se publica, tampoco en el CV para descargar.
+
+- Campos: nombre, correo y mensaje. El aviso promete borrar los mensajes como mucho un año después del último; se hace a mano en Netlify.
+- Netlify detecta el formulario en `public/__forms.html`, porque no lee los formularios de las páginas de Next. Si cambia un campo en `contact.window.tsx`, cambia también ahí.
+- Antes de publicar, en Netlify: activar la detección de formularios y el aviso por correo. El envío real solo se prueba allí.
+- No está en la Barra: la abren el botón «Contacto» de la cabecera y «Escríbeme», en Hola.
 
 ## Idiomas
 
