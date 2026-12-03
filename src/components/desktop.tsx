@@ -7,6 +7,7 @@ import { useParams, useRouter } from "next/navigation";
 import { type PointerEvent, useLayoutEffect, useState } from "react";
 
 import { NameButton } from "@/components/name-button";
+import { Taskbar } from "@/components/taskbar";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { useTiling } from "@/components/use-tiling";
 import { Window } from "@/components/window";
@@ -207,35 +208,7 @@ export function Desktop() {
 				})}
 			</main>
 
-			<Flex justify="center" p="4" className="short:py-1" asChild>
-				<nav aria-label="Ventanas" className="relative">
-					<ul
-						// Con la letra grande pasa a otra fila en vez de salirse.
-						className="flex flex-wrap justify-center border border-gray-8 bg-(--window)"
-					>
-						{WINDOWS.map(
-							({ slug, title, label, Icon }, index) =>
-								Icon && (
-									<li
-										key={slug}
-										// Tras el arranque salen uno a uno (los oculta `boot.module.css`).
-										className="transition-opacity duration-0"
-										style={{ transitionDelay: `${index * 60}ms` }}
-									>
-										<Link
-											href={`/${slug}`}
-											aria-current={slug === active ? "page" : undefined}
-											className="flex flex-col items-center gap-1 px-3 py-2 max-sm:py-2.5 short:flex-row text-xs whitespace-nowrap hover:bg-gray-4 aria-[current]:bg-iris-9 aria-[current]:text-white"
-										>
-											<Icon aria-hidden size={24} />
-											<span className="max-sm:sr-only">{label ?? title}</span>
-										</Link>
-									</li>
-								),
-						)}
-					</ul>
-				</nav>
-			</Flex>
+			<Taskbar active={active} />
 		</Flex>
 	);
 }
