@@ -132,9 +132,9 @@ export function Desktop() {
 						<Window
 							key={slug}
 							// En móvil, a todo el ancho y escalonadas: de las de detrás asoma el título con su X.
-							// Si es muy estrecho, solo la de delante: a las demás se llega desde la barra.
+							// Si es muy estrecho o está tumbado, solo la de delante: a las demás se llega desde la barra.
 							// Al apartarse se desliza. La recién abierta y la que se arrastra, no.
-							className={`absolute inset-x-0 top-(--step) max-h-[calc(100%-var(--step))] narrow:top-0 narrow:max-h-full sm:max-h-full sm:top-(--y) sm:right-auto sm:left-(--x) sm:w-160 sm:max-w-full lg:w-154 ${slug === dragged || slug === zoomed ? "" : "motion-safe:sm:transition-[left,top,translate] motion-safe:sm:duration-300"} ${spot ? "" : "sm:-translate-x-(--x) sm:-translate-y-(--y)"} ${isActive ? "" : "max-sm:h-16 narrow:hidden"}`}
+							className={`absolute inset-x-0 top-(--step) max-h-[calc(100%-var(--step))] alone:top-0 alone:max-h-full sm:max-h-full sm:top-(--y) sm:right-auto sm:left-(--x) sm:w-160 sm:max-w-full lg:w-154 ${slug === dragged || slug === zoomed ? "" : "motion-safe:sm:transition-[left,top,translate] motion-safe:sm:duration-300"} ${spot ? "" : "sm:-translate-x-(--x) sm:-translate-y-(--y)"} ${isActive ? "" : "max-sm:h-16 alone:hidden"}`}
 							style={{
 								// 0 % y 100 % son los bordes: así ninguna se sale de la pantalla.
 								"--x": x,
@@ -209,10 +209,10 @@ export function Desktop() {
 								<Link
 									href={`/${slug}`}
 									aria-current={slug === active ? "page" : undefined}
-									className="flex flex-col items-center gap-1 px-3 py-2 short:flex-row text-xs whitespace-nowrap hover:bg-gray-4 aria-[current]:bg-iris-9 aria-[current]:text-white"
+									className="flex flex-col items-center gap-1 px-3 py-2 max-sm:py-2.5 short:flex-row text-xs whitespace-nowrap hover:bg-gray-4 aria-[current]:bg-iris-9 aria-[current]:text-white"
 								>
 									<Icon aria-hidden size={24} />
-									<span className="narrow:sr-only">{label ?? title}</span>
+									<span className="max-sm:sr-only">{label ?? title}</span>
 								</Link>
 							</li>
 						))}

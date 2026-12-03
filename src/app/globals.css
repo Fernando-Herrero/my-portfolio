@@ -6,6 +6,9 @@
 /* Un móvil con la letra al 150 %: todo se aprieta para dejar sitio a la ventana. */
 @custom-variant narrow (@media (width < 20rem));
 
+/* Un móvil con la letra al 150 % o tumbado: no hay sitio para los títulos de detrás. */
+@custom-variant alone (@media (width < 20rem) or ((width < 768px) and (height < 30rem) and (orientation: landscape)));
+
 :root {
 	--desktop: var(--gray-5);
 	--window: var(--gray-1);

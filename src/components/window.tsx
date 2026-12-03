@@ -30,7 +30,7 @@ export function Window({
 	return (
 		<section
 			aria-labelledby={titleId}
-			className={`flex flex-col border border-gray-8 bg-(--window) shadow-[4px_4px_0_var(--gray-a5)] ${className}`}
+			className={`flex flex-col border border-gray-8 bg-(--window) shadow-[4px_4px_0_var(--gray-a5)] ${isActive ? "" : "dark:border-gray-10"} ${className}`}
 			style={style}
 		>
 			<Flex
