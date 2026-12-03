@@ -11,6 +11,7 @@ export function ThemeToggle() {
 		<IconButton
 			variant="outline"
 			color="gray"
+			className="relative before:absolute before:-inset-1.5"
 			aria-label="Cambiar entre modo claro y oscuro"
 			onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
 		>

@@ -14,16 +14,24 @@ Hola, LogPose, Proyectos, Experiencia, Tecnologías, Sobre mí y Contacto.
 ## Aspecto
 
 - Color principal `iris`. Fondo gris claro o gris grafito, según el modo del ordenador. Si se cambia, se recuerda.
+- El fondo del escritorio es un mar en píxeles (`src/components/sea*`): de noche en modo oscuro y amaneciendo en claro, con un faro y un velero a la deriva. Es decorativo y queda detrás de todo.
+  - Al señalar o enfocar «Ver LogPose», el barco navega al faro. Al pulsarlo, el enlace espera 1,2 s a que llegue; con tecla modificadora, «reducir movimiento» o sin JavaScript se abre al momento.
+  - Las flechas manejan el barco si el foco no las necesita, y al pulsarlo salta. Con pantalla táctil, las flechas no actúan y las ventanas no se arrastran. Al llegar al faro, su luz crece y «Ver LogPose» late unos segundos.
+  - Nada se mueve solo más de 5 s; con «reducir movimiento», todo quieto y los cambios de golpe.
 - Letra de píxeles solo en el Arranque.
 - Botones: principal (uno por ventana), secundario (borde), discreto (sin borde) e icono con nombre accesible. Se ven en `/muestra`, que solo existe en desarrollo.
 
 ## Arranque
 
-1. «React, TypeScript, Next.js: correcto» y «LogPose: cargado».
-2. Los años pasan de 1994 a 2026.
-3. «Pulsa para empezar». Entra solo si nadie pulsa.
+Un ordenador de sobremesa antiguo, dibujado con CSS y sin marca, apagado.
 
-Sale en la primera visita, se puede saltar y no tiene sonido. No sale si el ordenador tiene activado «reducir movimiento». `/?arranque` lo repite. No usa logos ni música ajenos.
+1. «Encender» lo arranca con sonido y «Entrar sin sonido», sin él. Si nadie pulsa en 4 segundos, arranca solo y mudo.
+2. En su pantalla: «React, TypeScript, Next.js: correcto» y «LogPose: cargado», los años pasan de 1994 a 2026 y se llena una barra verde. Dura unos 5 segundos.
+3. La pantalla se acerca, hay un cortocircuito y un único destello, y aparece el Escritorio con la ventana de la dirección.
+
+Sale en la primera visita y `/?arranque` lo repite. «Saltar» y Escape lo cierran en cualquier momento. No sale si el ordenador tiene activado «reducir movimiento»; si se fuerza con `/?arranque`, no hay acercamiento, sacudida ni destello.
+
+El sonido es un módem conectándose, generado con Web Audio y sin grabaciones. Solo suena tras pulsar «Encender», y se corta al saltar, al acabar o al ocultar la pestaña. No usa logos ni música ajenos.
 
 ## Contacto
 

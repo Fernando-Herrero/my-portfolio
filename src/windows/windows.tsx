@@ -13,7 +13,9 @@ import { TechnologiesWindow } from "./technologies.window";
 export const WINDOWS = [
 	{
 		slug: "",
-		title: "Hola",
+		title: "¡Bienvenido a mi portfolio!",
+		// En la barra no cabe el título entero.
+		label: "Hola",
 		place: { x: "50%", y: "50%" },
 		Icon: HandWavingIcon,
 		Content: HelloWindow,

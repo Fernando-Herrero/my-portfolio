@@ -1,8 +1,12 @@
 import { VT323 } from "next/font/google";
 
 import styles from "./boot.module.css";
+import { PowerButton } from "./boot-power";
 
 const pixelFont = VT323({ weight: "400", subsets: ["latin"] });
+
+// De 1994 a 2026, uno por línea.
+const YEARS = Array.from({ length: 33 }, (_, i) => 1994 + i).join("\n");
 
 // Se ejecuta mientras carga el HTML: así la portada no se ve un instante antes.
 // `/?arranque` lo repite aunque no sea la primera visita.
@@ -14,9 +18,23 @@ const OPEN_ON_FIRST_VISIT = `{
 	if (location.search === "?arranque" || (isFirstVisit && !reducesMotion)) {
 		localStorage.setItem("booted", "true");
 		dialog.showModal();
-		// Con la animación y no con un temporizador: si la pestaña está oculta, espera.
+
+		const turnOn = () => {
+			dialog.dataset.on = "";
+			for (const button of dialog.querySelectorAll("[type=button]"))
+				button.disabled = true;
+			// Solo queda «Saltar»: el foco no se pierde con los botones apagados.
+			dialog.querySelector("button:enabled").focus();
+		};
+		dialog.addEventListener("click", ({ target }) => {
+			if (target.closest("[type=button]")) turnOn();
+		});
+		// Con la animación y no con un temporizador: si la pestaña está oculta, actúa al volver.
+		// La primera es la espera con el ordenador apagado; la segunda, la carga.
 		dialog.addEventListener("animationend", ({ target }) => {
-			if (target === dialog) dialog.close();
+			if (target !== dialog) return;
+			if ("on" in dialog.dataset) dialog.close();
+			else turnOn();
 		});
 	}
 }`;
@@ -26,32 +44,39 @@ export function Boot() {
 		<>
 			<dialog
 				aria-label="Arranque"
-				className={`${pixelFont.className} ${styles.boot} fixed inset-0 h-dvh max-h-none w-screen max-w-none bg-black p-6 text-2xl text-white`}
+				className={`${pixelFont.className} ${styles.boot} h-dvh max-h-none w-screen max-w-none overflow-hidden text-white backdrop:bg-transparent`}
 				// El script añade `open` antes de que React arranque.
 				suppressHydrationWarning
 			>
 				<form
 					method="dialog"
-					className="flex h-full flex-col items-center justify-center gap-10"
+					className="flex h-full flex-col items-center justify-center gap-4 p-4"
 				>
-					<div
-						className={`${styles.frame} flex w-full max-w-lg flex-col gap-2 p-6 sm:p-10`}
-					>
-						<p className={styles.line}>
-							&gt; React, TypeScript, Next.js: correcto
-						</p>
-						<p className={styles.line}>&gt; LogPose: cargado</p>
-						<p
-							aria-hidden
-							className={`${styles.year} py-4 text-center text-8xl`}
-						/>
-						<button
-							className={`${styles.line} self-center before:absolute before:inset-0`}
-						>
-							&gt; Pulsa para empezar
-						</button>
+					<div className={styles.computer}>
+						<div className={styles.monitor}>
+							<div className={styles.screen}>
+								<p>&gt; React, TypeScript, Next.js: correcto</p>
+								<p>&gt; LogPose: cargado</p>
+								<p aria-hidden className={styles.year}>
+									<span>{YEARS}</span>
+								</p>
+								<div aria-hidden className={styles.bar} />
+							</div>
+						</div>
+						<div className={styles.case}>
+							<PowerButton className={styles.power}>Encender</PowerButton>
+						</div>
 					</div>
-					<button className="relative underline">Saltar</button>
+					{/* `relative`: por encima del ordenador cuando se acerca. */}
+					<div className="relative flex gap-6 text-2xl">
+						<button
+							type="button"
+							className="min-h-11 underline disabled:hidden"
+						>
+							Entrar sin sonido
+						</button>
+						<button className="min-h-11 underline">Saltar</button>
+					</div>
 				</form>
 			</dialog>
 			<script dangerouslySetInnerHTML={{ __html: OPEN_ON_FIRST_VISIT }} />

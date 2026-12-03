@@ -1,0 +1,75 @@
+/* Con «reducir movimiento» no hay animación: pulsar no hace nada. */
+@media (prefers-reduced-motion: no-preference) {
+	/* `steps`: saltos de píxel en vez de movimiento suave. */
+	.play {
+		--spin: 360deg;
+		--hop: -6px;
+	}
+
+	.bonus {
+		--spin: 720deg;
+		--hop: -10px;
+	}
+
+	.play svg {
+		animation: disk 1.2s both;
+	}
+
+	.play span span {
+		animation: hop 180ms steps(1);
+	}
+}
+
+/* Salta, gira a cuartos, entra en la ranura (el recorte la deja fija) y sale con un bote. */
+@keyframes disk {
+	0% {
+		translate: 0 0;
+		rotate: 0deg;
+		clip-path: inset(0);
+		animation-timing-function: steps(2);
+	}
+	10% {
+		translate: 0 -10px;
+		rotate: 0deg;
+		animation-timing-function: steps(4);
+	}
+	30% {
+		translate: 0 -10px;
+		animation-timing-function: steps(1);
+	}
+	36% {
+		translate: 0 0;
+		clip-path: inset(0);
+		animation-timing-function: steps(4);
+	}
+	/* Dentro está poco y con las letras ya saltando: si no, parece atascado. */
+	48%,
+	60% {
+		translate: 0 24px;
+		clip-path: inset(0 0 24px);
+		animation-timing-function: steps(4);
+	}
+	72% {
+		translate: 0 0;
+		clip-path: inset(0);
+		animation-timing-function: steps(1);
+	}
+	78% {
+		translate: 0 -6px;
+		animation-timing-function: steps(1);
+	}
+	90% {
+		translate: 0 0;
+	}
+	30%,
+	100% {
+		rotate: var(--spin);
+		clip-path: inset(0);
+	}
+}
+
+@keyframes hop {
+	50% {
+		translate: 0 var(--hop);
+	}
+}

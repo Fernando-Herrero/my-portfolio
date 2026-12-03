@@ -22,7 +22,7 @@ export default function RootLayout({ children }: PropsWithChildren) {
 						grayColor="gray"
 						radius="small"
 						hasBackground={false}
-						className="desktop min-h-screen"
+						className="desktop"
 					>
 						{children}
 					</Theme>

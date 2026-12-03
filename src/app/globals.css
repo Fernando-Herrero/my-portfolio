@@ -1,5 +1,8 @@
 @import "tw-preset-radix";
 
+/* Un móvil tumbado: cabecera y barra se aprietan para dejar sitio a la ventana. */
+@custom-variant short (@media (height < 30rem));
+
 :root {
 	--desktop: var(--gray-5);
 	--window: var(--gray-1);

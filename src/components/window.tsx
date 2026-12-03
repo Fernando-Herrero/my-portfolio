@@ -1,6 +1,7 @@
 import { Flex, Heading } from "@radix-ui/themes";
 import {
 	type CSSProperties,
+	type PointerEventHandler,
 	type PropsWithChildren,
 	type ReactNode,
 	useId,
@@ -10,6 +11,7 @@ type WindowProps = PropsWithChildren<{
 	title: ReactNode;
 	action?: ReactNode;
 	isActive?: boolean;
+	onTitlePointerDown?: PointerEventHandler<HTMLElement>;
 	className?: string;
 	style?: CSSProperties & Record<`--${string}`, string>;
 }>;
@@ -18,6 +20,7 @@ export function Window({
 	title,
 	action,
 	isActive = true,
+	onTitlePointerDown,
 	className = "",
 	style,
 	children,
@@ -35,7 +38,8 @@ export function Window({
 				align="center"
 				px="3"
 				py="2"
-				className={`text-white ${isActive ? "bg-iris-9" : "bg-gray-11 dark:bg-gray-8"}`}
+				className={`text-white ${isActive ? "bg-iris-9" : "bg-gray-11 dark:bg-gray-8"} ${onTitlePointerDown ? "select-none sm:cursor-grab" : ""}`}
+				onPointerDown={onTitlePointerDown}
 			>
 				<Heading id={titleId} as="h2" size="2">
 					{title}
