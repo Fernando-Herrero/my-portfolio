@@ -17,7 +17,7 @@ export function NameButton() {
 			type="button"
 			aria-label={NAME}
 			// El dedo acierta en 44 px, aunque el dibujo sea menor.
-			className="relative flex cursor-pointer outline-offset-4 outline-iris-11 before:absolute before:-inset-1.5 focus-visible:outline-2"
+			className="relative flex cursor-pointer outline-offset-4 narrow:[zoom:0.8] outline-iris-11 before:absolute before:-inset-1.5 focus-visible:outline-2"
 			onClick={() => setPresses(presses + 1)}
 		>
 			<span

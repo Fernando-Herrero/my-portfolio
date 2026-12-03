@@ -8,7 +8,7 @@ Hola, LogPose, Proyectos, Experiencia, Tecnologías, Sobre mí y Contacto.
 
 - Cada ventana es una `section` con título y enlace propio. No se usa `Dialog`: bloquea el resto de la página.
 - Arrastrar es opcional. Todo se puede hacer con clic y con teclado.
-- En móvil vertical van escalonadas: de las de detrás solo se ve el título, con su X.
+- En móvil vertical van escalonadas: de las de detrás solo se ve el título, con su X. Si la pantalla es muy estrecha (letra al 150 %), solo se ve la de delante y la barra se queda en iconos.
 - LogPose tiene más peso que cualquier otro proyecto.
 - Proyectos es la máquina del tiempo, sin años, de «Primeros pasos» a «Ahora». Con captura: LogPose antiguo, mobile-shop, CV online, Marvel, Michelin (en grupo) y Cook. En lista: los clones de El Tiempo, Polymer, Mozilla, Trello y Netflix.
 

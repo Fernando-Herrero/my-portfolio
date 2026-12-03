@@ -115,7 +115,8 @@ export function Desktop() {
 						<Window
 							key={slug}
 							// En móvil, a todo el ancho y escalonadas: de las de detrás asoma el título con su X.
-							className={`absolute inset-x-0 top-(--step) max-h-[calc(100%-var(--step))] sm:max-h-full sm:top-(--y) sm:right-auto sm:left-(--x) sm:w-160 sm:max-w-full ${moved[slug] ? "" : "sm:-translate-x-(--x) sm:-translate-y-(--y)"} ${isActive ? "" : "max-sm:h-16"}`}
+							// Si es muy estrecho, solo la de delante: a las demás se llega desde la barra.
+							className={`absolute inset-x-0 top-(--step) max-h-[calc(100%-var(--step))] narrow:top-0 narrow:max-h-full sm:max-h-full sm:top-(--y) sm:right-auto sm:left-(--x) sm:w-160 sm:max-w-full ${moved[slug] ? "" : "sm:-translate-x-(--x) sm:-translate-y-(--y)"} ${isActive ? "" : "max-sm:h-16 narrow:hidden"}`}
 							style={{
 								// 0 % y 100 % son los bordes: así ninguna se sale de la pantalla.
 								"--x": x,
@@ -186,7 +187,7 @@ export function Desktop() {
 									className="flex flex-col items-center gap-1 px-3 py-2 short:flex-row text-xs whitespace-nowrap hover:bg-gray-4 aria-[current]:bg-iris-9 aria-[current]:text-white"
 								>
 									<Icon aria-hidden size={24} />
-									{label ?? title}
+									<span className="narrow:sr-only">{label ?? title}</span>
 								</Link>
 							</li>
 						))}
