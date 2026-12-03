@@ -1,0 +1,73 @@
+.card,
+.screen {
+	position: relative;
+}
+
+.screen {
+	overflow: clip;
+}
+
+/* Como al elegir personaje en un videojuego. Sin ratón no hay nada que señalar. */
+@media (hover: hover) {
+	.card:is(:hover, :has(:focus-visible)) {
+		/* Las cuatro esquinas del marco, con dos rayas cada una. */
+		&::before {
+			--ink: linear-gradient(var(--iris-9) 0 0) no-repeat;
+			content: "";
+			position: absolute;
+			inset: -5px;
+			pointer-events: none;
+			background:
+				var(--ink) 0 0 / 18px 4px,
+				var(--ink) 0 0 / 4px 18px,
+				var(--ink) 100% 0 / 18px 4px,
+				var(--ink) 100% 0 / 4px 18px,
+				var(--ink) 0 100% / 18px 4px,
+				var(--ink) 0 100% / 4px 18px,
+				var(--ink) 100% 100% / 18px 4px,
+				var(--ink) 100% 100% / 4px 18px;
+		}
+
+		@media (prefers-reduced-motion: no-preference) {
+			translate: 0 -4px;
+
+			&::before {
+				animation: blink 160ms steps(1) 2;
+			}
+
+			/* Ocupa el hueco que deja al subir: si no, en el borde subiría y bajaría sin parar. */
+			&::after {
+				content: "";
+				position: absolute;
+				inset: 100% 0 -4px;
+			}
+
+			/* La línea de luz de una tele antigua: al acabar queda fuera, recortada. */
+			.screen::after {
+				content: "";
+				position: absolute;
+				inset: 0 0 auto;
+				height: 25%;
+				pointer-events: none;
+				background: linear-gradient(#fff0, #fff9);
+				animation: scan 600ms steps(16) both;
+			}
+		}
+	}
+}
+
+@keyframes blink {
+	50% {
+		opacity: 0;
+	}
+}
+
+@keyframes scan {
+	from {
+		translate: 0 -100%;
+	}
+
+	to {
+		translate: 0 400%;
+	}
+}

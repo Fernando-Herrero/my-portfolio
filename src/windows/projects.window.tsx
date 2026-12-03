@@ -13,6 +13,7 @@ import netflixImage from "../../media/images/netflix.webp";
 import oldLogPoseImage from "../../media/images/onepiece-logpose.webp";
 import polymerImage from "../../media/images/polymer.webp";
 import trelloImage from "../../media/images/trello.webp";
+import styles from "./projects.module.css";
 
 const GITHUB = "https://github.com/Fernando-Herrero";
 
@@ -113,16 +114,18 @@ export function ProjectsWindow() {
 				{PROJECTS.map(({ name, summary, image, web, code, page }) => (
 					<li
 						key={name}
-						className="flex flex-col gap-2 border border-gray-8 p-3 shadow-[4px_4px_0_var(--gray-a5)]"
+						className={`flex flex-col gap-2 border border-gray-8 p-3 shadow-[4px_4px_0_var(--gray-a5)] ${styles.card}`}
 					>
-						<img
-							src={image.src}
-							width={image.width}
-							height={image.height}
-							alt={`Captura de ${name}`}
-							loading="lazy"
-							className="aspect-2/1 w-full object-cover object-top"
-						/>
+						<div className={styles.screen}>
+							<img
+								src={image.src}
+								width={image.width}
+								height={image.height}
+								alt={`Captura de ${name}`}
+								loading="lazy"
+								className="aspect-2/1 w-full object-cover object-top"
+							/>
+						</div>
 						<Heading as="h3" size="4">
 							{name}
 						</Heading>
