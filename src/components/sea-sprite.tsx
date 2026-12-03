@@ -35,6 +35,50 @@ export const LIGHTHOUSE = [
 	"ggggggggggggggg",
 ];
 
+// Los cráteres solo se ven en la luna: en el sol son del mismo color.
+export const DISC = [
+	".....oooooo.....",
+	"...oooooooooo...",
+	"..oooooooooooo..",
+	".ooocccoooooooo.",
+	".ooocccoooooooo.",
+	"ooooooooooccoooo",
+	"ooooooooooccoooo",
+	"oooooooooooooooo",
+	"oooccooooooooooo",
+	"oooccooocccccooo",
+	"ooooooooccccoooo",
+	".oooooooccccooo.",
+	".oooooooooooooo.",
+	"..oooccooooooo..",
+	"...oooooooooo...",
+	".....oooooo.....",
+];
+
+export const CLOUD = [
+	".........nnnnn..........",
+	".......nnnnnnnnn..nnn...",
+	"...nnnnnnnnnnnnnnnnnnn..",
+	".nnnnnnnnnnnnnnnnnnnnnn.",
+	"nnnnnnnnnnnnnnnnnnnnnnnn",
+	"....nnnnnnnnnnnnnnnn....",
+];
+
+export const STAR = [
+	"gg........",
+	"..gg......",
+	"....jj....",
+	"......ss..",
+	"........ss",
+];
+
+export const GULLS = [
+	".gg...gg........",
+	"g..g.g..g.......",
+	"....g.....gg.gg.",
+	".........g..g..g",
+];
+
 export function Sprite({ art }: { art: string[] }) {
 	const [{ length: columns } = ""] = art;
 

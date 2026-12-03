@@ -9,6 +9,10 @@
 	--glint: var(--iris-4);
 	--star: transparent;
 	--lamp: var(--amber-9);
+	--disc: var(--amber-9);
+	--crater: var(--amber-9);
+	--cloud: #fff;
+	--flight: 200px -120px;
 	--band: max(8px, round(down, 4vh, 8px));
 
 	position: fixed;
@@ -30,6 +34,10 @@
 	--sea-3: var(--iris-1);
 	--glint: var(--iris-6);
 	--star: var(--gray-11);
+	--disc: #e9e9f2;
+	--crater: #c4c4d6;
+	--cloud: var(--iris-4);
+	--flight: 320px 160px;
 }
 
 /* Sin `isolation` el mar quedaría debajo de la trama de puntos del escritorio. Las medidas van aquí porque el enlace del faro vive fuera del mar. */

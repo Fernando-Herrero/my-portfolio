@@ -104,7 +104,7 @@
 	}
 }
 
-/* Las tintas de los dibujos de `sea-sprite.tsx`. */
+/* Las tintas de los dibujos de `sea-sprite.tsx` y, en mayúscula, las de `sea-heroes.ts`. */
 .s {
 	fill: #fff;
 }
@@ -126,4 +126,91 @@
 }
 .g {
 	fill: #5c5c6b;
+}
+.o {
+	fill: var(--disc);
+}
+.c {
+	fill: var(--crater);
+}
+.n {
+	fill: var(--cloud);
+}
+.K {
+	fill: #2a2638;
+}
+.P {
+	fill: #f2c196;
+}
+.Q {
+	fill: #d0905f;
+}
+.O {
+	fill: #f07c1e;
+}
+.B {
+	fill: #2f4fb5;
+}
+.R {
+	fill: #d23a3a;
+}
+.Y {
+	fill: #f7cf3a;
+}
+.T {
+	fill: #e6bd5c;
+}
+.G {
+	fill: #3f9a55;
+}
+.E {
+	fill: #1f5f3f;
+}
+.N {
+	fill: #e88a93;
+}
+.C {
+	fill: #4fc3ff;
+}
+.D {
+	fill: #7a55e0;
+}
+.H {
+	fill: #4d4768;
+}
+.A {
+	fill: #c2571a;
+}
+.V {
+	fill: #20357f;
+}
+.W {
+	fill: #dc9a1f;
+}
+.S {
+	fill: #bd8a3c;
+}
+.I {
+	fill: #97243a;
+}
+.M {
+	fill: #6cc06c;
+}
+.U {
+	fill: #b95b76;
+}
+.X {
+	fill: #a09fba;
+}
+.L {
+	fill: #1f7fd6;
+}
+.F {
+	fill: #ffe98a;
+}
+.J {
+	fill: #f7b4b4;
+}
+.Z {
+	fill: #a98bf5;
 }

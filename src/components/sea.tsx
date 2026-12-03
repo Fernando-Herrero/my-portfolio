@@ -3,16 +3,32 @@
 import { useEffect, useRef, useState } from "react";
 
 import boatStyles from "./sea-boat.module.css";
+import { HEROES } from "./sea-heroes";
+import heroStyles from "./sea-heroes.module.css";
 import { useLogPoseCourse } from "./sea-logpose";
-import { BOAT, LIGHTHOUSE, Sprite } from "./sea-sprite";
+import skyStyles from "./sea-sky.module.css";
+import {
+	BOAT,
+	CLOUD,
+	DISC,
+	GULLS,
+	LIGHTHOUSE,
+	Sprite,
+	STAR,
+} from "./sea-sprite";
 import { useSteer } from "./sea-steer";
+import { useTricks } from "./sea-tricks";
 import styles from "./sea.module.css";
 
 export function Sea() {
 	const boat = useRef<HTMLDivElement>(null);
+	const light = useRef<HTMLDivElement>(null);
+	const flyer = useRef<HTMLDivElement>(null);
 	const [isAwake, setIsAwake] = useState(true);
 	const isBound = useLogPoseCourse();
 	const { isSteering, isNear } = useSteer(boat);
+	const dip = useTricks(boat, light, flyer);
+	const hero = HEROES[(dip.count - 1) % HEROES.length];
 
 	useEffect(() => {
 		// Cada gesto despierta el mar unos segundos.
@@ -24,26 +40,6 @@ export function Sea() {
 				capture: true,
 				signal: off.signal,
 			});
-
-		// El mar queda detrás de todo y no recibe clics: se mira si han caído en el barco.
-		const jump = ({ target, clientX, clientY }: MouseEvent) => {
-			const drawing = boat.current?.firstElementChild;
-			const box = drawing?.getBoundingClientRect();
-			if (!drawing || !box) return;
-			// Con margen: el barco se mece y cuesta acertarle.
-			if (clientX < box.left - 16 || clientX > box.right + 16) return;
-			if (clientY < box.top - 16 || clientY > box.bottom + 16) return;
-			// Si hay una ventana o un botón encima, el clic es suyo.
-			if (target instanceof Element && target.closest("section, a, button"))
-				return;
-			if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-			drawing.animate(
-				{ translate: ["0 0", "0 -72px", "0 0", "0 -20px", "0 0"] },
-				{ duration: 900, easing: "steps(18)" },
-			);
-		};
-		document.addEventListener("click", jump, { signal: off.signal });
 
 		return () => off.abort();
 	}, []);
@@ -61,14 +57,42 @@ export function Sea() {
 			onTransitionRun={() => setIsAwake(true)}
 		>
 			<div className={styles.sky}>
+				<div className={skyStyles.disc}>
+					<Sprite art={DISC} />
+				</div>
+				<div className={skyStyles.cloud}>
+					<Sprite art={CLOUD} />
+				</div>
+				<div className={skyStyles.cloud}>
+					<Sprite art={CLOUD} />
+				</div>
+				<div className={skyStyles.cloud}>
+					<Sprite art={CLOUD} />
+				</div>
 				<div className={styles.ramp} />
 				<div className={styles.ramp} />
+				<div ref={flyer} className={skyStyles.flyer}>
+					<Sprite art={STAR} />
+					<Sprite art={GULLS} />
+				</div>
 			</div>
 			<div className={styles.water}>
 				<div className={styles.ramp} />
 				<div className={styles.ramp} />
 				<div className={styles.glints} />
-				<div className={boatStyles.light}>
+				{hero && (
+					<div
+						// Otra clave, otro elemento: la animación empieza de nuevo.
+						key={dip.count}
+						className={heroStyles.hero}
+						style={{ left: dip.x, top: dip.y }}
+						// Si no, dormiría al mar antes de tiempo.
+						onAnimationEnd={(event) => event.stopPropagation()}
+					>
+						<Sprite art={hero} />
+					</div>
+				)}
+				<div ref={light} className={boatStyles.light}>
 					<Sprite art={LIGHTHOUSE} />
 				</div>
 				<div ref={boat} className={boatStyles.boat}>

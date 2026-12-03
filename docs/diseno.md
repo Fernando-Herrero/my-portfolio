@@ -8,15 +8,16 @@ Hola, LogPose, Proyectos, Experiencia, Tecnologías, Sobre mí y Contacto.
 
 - Cada ventana es una `section` con título y enlace propio. No se usa `Dialog`: bloquea el resto de la página.
 - Arrastrar es opcional. Todo se puede hacer con clic y con teclado.
+- En móvil vertical van escalonadas: de las de detrás solo se ve el título, con su X.
 - LogPose tiene más peso que cualquier otro proyecto.
 - Proyectos es la máquina del tiempo, sin años, de «Primeros pasos» a «Ahora». Con captura: LogPose antiguo, mobile-shop, CV online, Marvel, Michelin (en grupo) y Cook. En lista: los clones de El Tiempo, Polymer, Mozilla, Trello y Netflix.
 
 ## Aspecto
 
 - Color principal `iris`. Fondo gris claro o gris grafito, según el modo del ordenador. Si se cambia, se recuerda.
-- El fondo del escritorio es un mar en píxeles (`src/components/sea*`): de noche en modo oscuro y amaneciendo en claro, con un faro y un velero a la deriva. Es decorativo y queda detrás de todo.
+- El fondo del escritorio es un mar en píxeles (`src/components/sea*`): de noche en modo oscuro y amaneciendo en claro, con luna o sol, nubes, un faro y un velero a la deriva. Es decorativo y queda detrás de todo.
   - Al señalar o enfocar «Ver LogPose», el barco navega al faro. Al pulsarlo, el enlace espera 1,2 s a que llegue; con tecla modificadora, «reducir movimiento» o sin JavaScript se abre al momento.
-  - Las flechas manejan el barco si el foco no las necesita, y al pulsarlo salta. Con pantalla táctil, las flechas no actúan y las ventanas no se arrastran. Al llegar al faro, su luz crece y «Ver LogPose» late unos segundos.
+  - Las flechas manejan el barco si el foco no las necesita, y al pulsarlo salta; otra pulsación en el aire es un mortal. Al pulsar el faro, su luz late dos veces; al pulsar el cielo pasa una estrella fugaz o, de día, unas gaviotas, y al pulsar el agua se asoma un personaje de anime o videojuego, cada vez el siguiente (`sea-heroes.ts`). Con pantalla táctil, ni las flechas ni estas pulsaciones actúan y las ventanas no se arrastran. Al llegar al faro, su luz crece y «Ver LogPose» late unos segundos.
   - Nada se mueve solo más de 5 s; con «reducir movimiento», todo quieto y los cambios de golpe.
 - Letra de píxeles solo en el Arranque.
 - Botones: principal (uno por ventana), secundario (borde), discreto (sin borde) e icono con nombre accesible. Se ven en `/muestra`, que solo existe en desarrollo.

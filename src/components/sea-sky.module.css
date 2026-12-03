@@ -1,0 +1,62 @@
+/* De día, el sol asoma por el horizonte; de noche, la luna está en lo alto. */
+.disc {
+	position: absolute;
+	top: calc(var(--horizon) - 40px);
+	left: round(12%, 4px);
+}
+
+:global(.dark) .disc {
+	top: 120px;
+}
+
+/* La animación está siempre, en pausa: coloca las nubes y las deja donde se paran. */
+.cloud {
+	position: absolute;
+	left: 0;
+	animation: drift 160s linear infinite paused;
+}
+
+.cloud:nth-of-type(2) {
+	top: 96px;
+	animation-delay: -32s;
+}
+
+.cloud:nth-of-type(3) {
+	top: round(22vh, 4px);
+	animation-delay: -128s;
+}
+
+.cloud:nth-of-type(4) {
+	top: round(38vh, 4px);
+	animation-delay: -146s;
+}
+
+/* Sale donde se pulsa (`sea-tricks.ts`): de noche, estrella fugaz; de día, gaviotas. */
+.flyer {
+	position: absolute;
+	opacity: 0;
+}
+
+.flyer svg:first-child,
+:global(.dark) .flyer svg + svg {
+	display: none;
+}
+
+:global(.dark) .flyer svg:first-child {
+	display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	[data-awake] .cloud {
+		animation-play-state: running;
+	}
+}
+
+@keyframes drift {
+	from {
+		translate: -100%;
+	}
+	to {
+		translate: 100vw;
+	}
+}
