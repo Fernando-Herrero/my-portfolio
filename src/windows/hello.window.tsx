@@ -6,7 +6,7 @@ export const LOGPOSE_URL = "https://onepiece-final-project-web.vercel.app";
 export function HelloWindow() {
 	return (
 		<>
-			<Text as="p" size={{ initial: "7", sm: "8" }} weight="bold">
+			<Text as="p" size={{ initial: "6", sm: "8" }} weight="bold">
 				Soy desarrollador full stack y trabajo como frontend en Minsait.
 			</Text>
 			<Text as="p" size="4">

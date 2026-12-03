@@ -50,7 +50,8 @@ export function Window({
 				direction="column"
 				gap="4"
 				p="5"
-				className="min-h-0 overflow-y-auto"
+				// En móvil, de las de detrás solo se ve el título: su contenido asomaría por debajo.
+				className={`min-h-0 overflow-y-auto ${isActive ? "" : "max-sm:hidden"}`}
 				// Con teclado también se puede bajar por una ventana larga.
 				tabIndex={isActive ? 0 : undefined}
 			>

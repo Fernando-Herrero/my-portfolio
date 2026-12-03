@@ -108,18 +108,21 @@ export function Desktop() {
 				{WINDOWS.map(({ slug, title, place, Content }) => {
 					if (!opened.includes(slug)) return null;
 					const isActive = slug === active;
+					const order = opened.indexOf(slug);
 					const { x, y } = moved[slug] ?? place;
 
 					return (
 						<Window
 							key={slug}
-							// En móvil solo se ve la de delante, a todo el ancho.
-							className={`absolute inset-x-0 max-h-full sm:top-(--y) sm:right-auto sm:left-(--x) sm:w-160 sm:max-w-full ${moved[slug] ? "" : "sm:-translate-x-(--x) sm:-translate-y-(--y)"} ${isActive ? "" : "max-sm:hidden"}`}
+							// En móvil, a todo el ancho y escalonadas: de las de detrás asoma el título con su X.
+							className={`absolute inset-x-0 top-(--step) max-h-[calc(100%-var(--step))] sm:max-h-full sm:top-(--y) sm:right-auto sm:left-(--x) sm:w-160 sm:max-w-full ${moved[slug] ? "" : "sm:-translate-x-(--x) sm:-translate-y-(--y)"} ${isActive ? "" : "max-sm:h-16"}`}
 							style={{
 								// 0 % y 100 % son los bordes: así ninguna se sale de la pantalla.
 								"--x": x,
 								"--y": y,
-								zIndex: opened.indexOf(slug),
+								// 44 px, lo que necesita un dedo; con poca altura, menos, para dejar sitio a la de delante.
+								"--step": `calc(${order} * min(44px, 9%))`,
+								zIndex: order,
 							}}
 							isActive={isActive}
 							onTitlePointerDown={(event) => {
