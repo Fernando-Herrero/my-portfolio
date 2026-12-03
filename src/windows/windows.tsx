@@ -1,5 +1,6 @@
 import {
 	BriefcaseIcon,
+	ClockCounterClockwiseIcon,
 	CodeIcon,
 	CompassIcon,
 	HandWavingIcon,
@@ -10,6 +11,7 @@ import { AboutWindow } from "./about.window";
 import { ExperienceWindow } from "./experience.window";
 import { HelloWindow } from "./hello.window";
 import { LogPoseWindow } from "./logpose.window";
+import { ProjectsWindow } from "./projects.window";
 import { TechnologiesWindow } from "./technologies.window";
 
 export const WINDOWS = [
@@ -28,6 +30,15 @@ export const WINDOWS = [
 		place: { x: "100%", y: "100%" },
 		Icon: CompassIcon,
 		Content: LogPoseWindow,
+	},
+	{
+		slug: "proyectos",
+		title: "Proyectos",
+		place: { x: "50%", y: "0%" },
+		// Su cuadrícula necesita más ancho que el resto.
+		isWide: true,
+		Icon: ClockCounterClockwiseIcon,
+		Content: ProjectsWindow,
 	},
 	{
 		slug: "sobre-mi",

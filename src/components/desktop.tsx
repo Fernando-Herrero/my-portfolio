@@ -117,7 +117,7 @@ export function Desktop() {
 			</Flex>
 
 			<main ref={mainRef} className="relative isolate mx-4 min-h-0 flex-1">
-				{WINDOWS.map(({ slug, title, place, Content }) => {
+				{WINDOWS.map(({ slug, title, place, isWide, Content }) => {
 					if (!opened.includes(slug)) return null;
 					const isActive = slug === active;
 					const order = opened.indexOf(slug);
@@ -134,7 +134,7 @@ export function Desktop() {
 							// En móvil, a todo el ancho y escalonadas: de las de detrás asoma el título con su X.
 							// Si es muy estrecho o está tumbado, solo la de delante: a las demás se llega desde la barra.
 							// Al apartarse se desliza. La recién abierta y la que se arrastra, no.
-							className={`absolute inset-x-0 top-(--step) max-h-[calc(100%-var(--step))] alone:top-0 alone:max-h-full sm:max-h-full sm:top-(--y) sm:right-auto sm:left-(--x) sm:w-160 sm:max-w-full lg:w-154 ${slug === dragged || slug === zoomed ? "" : "motion-safe:sm:transition-[left,top,translate] motion-safe:sm:duration-300"} ${spot ? "" : "sm:-translate-x-(--x) sm:-translate-y-(--y)"} ${isActive ? "" : "max-sm:h-16 alone:hidden"}`}
+							className={`absolute inset-x-0 top-(--step) max-h-[calc(100%-var(--step))] alone:top-0 alone:max-h-full sm:max-h-full sm:top-(--y) sm:right-auto sm:left-(--x) sm:w-160 sm:max-w-full ${isWide ? "lg:w-308" : "lg:w-154"} ${slug === dragged || slug === zoomed ? "" : "motion-safe:sm:transition-[left,top,translate] motion-safe:sm:duration-300"} ${spot ? "" : "sm:-translate-x-(--x) sm:-translate-y-(--y)"} ${isActive ? "" : "max-sm:h-16 alone:hidden"}`}
 							style={{
 								// 0 % y 100 % son los bordes: así ninguna se sale de la pantalla.
 								"--x": x,
