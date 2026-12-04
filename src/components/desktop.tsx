@@ -4,14 +4,9 @@ import { EnvelopeSimpleIcon, XIcon } from "@phosphor-icons/react";
 import { Button, Flex, Heading, IconButton } from "@radix-ui/themes";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import {
-	type PointerEvent,
-	useEffect,
-	useLayoutEffect,
-	useRef,
-	useState,
-} from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
+import { drag, type Place } from "@/components/drag";
 import { NameButton } from "@/components/name-button";
 import { Taskbar } from "@/components/taskbar";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -19,50 +14,6 @@ import { useTiling } from "@/components/use-tiling";
 import { Window } from "@/components/window";
 import { zoomRects } from "@/components/zoom-rects";
 import { WINDOWS } from "@/windows/windows";
-
-type Place = (typeof WINDOWS)[number]["place"];
-
-function drag(
-	down: PointerEvent<HTMLElement>,
-	target: Element,
-	onMove: (place: Place) => void,
-	onDrop: () => void,
-) {
-	const bar = down.currentTarget;
-	const box = bar.closest("section")?.getBoundingClientRect();
-	const area = bar.closest("main")?.getBoundingClientRect();
-	if (!box || !area) return;
-
-	const gripX = down.clientX - box.left;
-	const gripY = down.clientY - box.top;
-
-	const move = ({ clientX, clientY }: MouseEvent) => {
-		// El punto agarrado no sale del escritorio: siempre se puede volver a coger.
-		const pointerX = Math.min(Math.max(clientX, area.left), area.right);
-		const x = pointerX - gripX - area.left;
-		// Por abajo no se sale: el final de una ventana larga quedaría fuera.
-		const bottom = area.height - box.height;
-		const y = Math.max(Math.min(clientY - gripY - area.top, bottom), 0);
-
-		// En porcentaje: se recoloca sola si cambia el tamaño de la pantalla.
-		onMove({
-			x: `${(x / area.width) * 100}%`,
-			y: `${(y / area.height) * 100}%`,
-		});
-	};
-
-	// Al soltar, el clic llega a lo que se pulsó aunque el ratón esté en otro sitio.
-	target.setPointerCapture(down.pointerId);
-	bar.addEventListener("pointermove", move);
-	bar.addEventListener(
-		"lostpointercapture",
-		() => {
-			bar.removeEventListener("pointermove", move);
-			onDrop();
-		},
-		{ once: true },
-	);
-}
 
 export function Desktop() {
 	const router = useRouter();
