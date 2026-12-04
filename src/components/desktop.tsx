@@ -120,7 +120,7 @@ export function Desktop() {
 								aria-current={active === "contacto" ? "page" : undefined}
 								// El dedo acierta en 44 px, aunque el dibujo sea menor.
 								// Si no cabe, se llega con «Escríbeme», en «Hola».
-								className="relative narrow:hidden before:absolute before:-inset-1.5 aria-[current]:bg-iris-9 aria-[current]:text-white"
+								className="relative max-[20rem]:hidden before:absolute before:-inset-1.5 aria-[current]:bg-iris-9 aria-[current]:text-white"
 							>
 								<EnvelopeSimpleIcon aria-hidden />
 								<span className="max-sm:sr-only">Contacto</span>
