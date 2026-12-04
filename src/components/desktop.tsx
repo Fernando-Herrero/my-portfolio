@@ -50,14 +50,16 @@ export function Desktop() {
 		if (zoomed && icon && section) return zoomRects(icon, section);
 	}, [zoomed, zoomedTile]);
 
-	// Al cerrar, el foco pasa a la de delante; si no, se iría al principio de la página.
+	// Al abrir o cerrar una, el foco pasa a la de delante: el lector anuncia su título y el teclado sigue ahí.
 	// Espera a que se pinte: con poco sitio, la de detrás está oculta hasta que pasa delante.
 	const refocus = useRef(false);
+	const focused = useRef(active);
 	useEffect(() => {
 		const title = document.querySelector<HTMLElement>(
 			`main h2 a[href="/${active}"]`,
 		);
-		if (!refocus.current || !title) return;
+		if (!title || (focused.current === active && !refocus.current)) return;
+		focused.current = active;
 		refocus.current = false;
 		title.focus();
 	}, [opened, active]);
