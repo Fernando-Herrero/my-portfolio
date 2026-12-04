@@ -34,6 +34,8 @@ export function drag(
 		});
 	};
 
+	// Safari, si no, selecciona el texto de la página mientras se arrastra.
+	down.preventDefault();
 	// Al soltar, el clic llega a lo que se pulsó aunque el ratón esté en otro sitio.
 	target.setPointerCapture(down.pointerId);
 	bar.addEventListener("pointermove", move);
