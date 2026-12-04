@@ -1,0 +1,51 @@
+/* Sale donde se pulsa el agua (`sea-tricks.ts`), que le tapa de la cintura para abajo. */
+.hero {
+	position: fixed;
+	padding: 4px 12px 0;
+	overflow: clip;
+	translate: -50% -100%;
+}
+
+/* El contorno separa el pelo negro del mar de noche. */
+.hero svg {
+	--edge: var(--iris-8);
+
+	display: block;
+	filter: drop-shadow(4px 0 var(--edge)) drop-shadow(-4px 0 var(--edge))
+		drop-shadow(0 -4px var(--edge));
+	animation: rise 2.6s steps(10) both;
+}
+
+/* La espuma. */
+.hero::after {
+	content: "";
+	position: absolute;
+	inset: auto 0 0;
+	height: 4px;
+	background: repeating-linear-gradient(
+		90deg,
+		var(--glint) 0 12px,
+		transparent 0 16px
+	);
+	animation: foam 2.6s step-end both;
+}
+
+@keyframes rise {
+	from,
+	to {
+		translate: 0 110%;
+	}
+	20%,
+	80% {
+		translate: 0 0;
+	}
+}
+
+@keyframes foam {
+	from {
+		opacity: 1;
+	}
+	to {
+		opacity: 0;
+	}
+}

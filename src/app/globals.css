@@ -1,0 +1,26 @@
+@import "tw-preset-radix";
+
+/* Un móvil tumbado: cabecera y barra se aprietan para dejar sitio a la ventana. */
+@custom-variant short (@media (height < 30rem));
+
+/* Un móvil con la letra grande: todo se aprieta para dejar sitio a la ventana. */
+@custom-variant narrow (@media (width < 21.5rem));
+
+/* Un móvil con la letra grande o tumbado: no hay sitio para los títulos de detrás. */
+@custom-variant alone (@media (width < 21.5rem) or ((width < 768px) and (height < 30rem) and (orientation: landscape)));
+
+:root {
+	--desktop: var(--gray-5);
+	--window: var(--gray-1);
+}
+
+.dark {
+	--desktop: var(--gray-2);
+	--window: var(--gray-3);
+}
+
+/* Trama de puntos de los escritorios antiguos */
+.desktop {
+	background: radial-gradient(var(--gray-a5) 1px, transparent 1px) 0 0 / 6px 6px
+		var(--desktop);
+}

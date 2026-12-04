@@ -1,0 +1,215 @@
+.light {
+	position: absolute;
+	right: var(--light-x);
+	bottom: 100%;
+	isolation: isolate;
+}
+
+/* El halo del faro, y otro mayor que se enciende al poner rumbo o al llegar. */
+.light::before,
+.light::after {
+	content: "";
+	position: absolute;
+	inset: -12px 8px auto;
+	z-index: -1;
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background: repeating-conic-gradient(var(--lamp) 0 25%, transparent 0 50%) 0
+		0 / 8px 8px;
+}
+
+.light::after {
+	inset: -52px -32px auto;
+	background-image: conic-gradient(at 4px 4px, transparent 75%, var(--lamp) 0);
+	opacity: 0;
+}
+
+[data-lit] .light::after {
+	opacity: 1;
+}
+
+.light svg,
+.boat svg {
+	display: block;
+}
+
+/* `--x`, `--y` y `--face` los escribe el timón (`sea-steer.ts`) al usar las flechas. */
+.boat {
+	position: absolute;
+	top: 0;
+	right: var(--light-x);
+	translate: var(--x, var(--boat-x)) var(--y, 24px);
+}
+
+/* Dibujado mirando al faro: a la deriva le da la espalda. */
+.boat svg {
+	scale: var(--face, -1) 1;
+}
+
+/* El mismo sitio que `LIGHT` en `sea-steer.ts`. */
+[data-course="bound"] .boat {
+	translate: -76px 8px;
+}
+
+[data-course="bound"] .boat svg {
+	scale: 1;
+}
+
+/* Con «reducir movimiento» nada de esto existe: la escena queda quieta y el barco cambia de sitio de golpe. */
+@media (prefers-reduced-motion: no-preference) {
+	.boat {
+		transition: translate 3s ease-in-out;
+	}
+
+	[data-course="bound"] .boat {
+		transition-duration: 1.2s;
+	}
+
+	/* Con las flechas la posición ya cambia en cada fotograma. */
+	[data-course="steering"] .boat {
+		transition: none;
+	}
+
+	/* El giro, en tres fotogramas. */
+	.boat svg {
+		transition: scale 0.3s steps(3);
+	}
+
+	.light::after {
+		transition: opacity 1s steps(4);
+	}
+
+	[data-awake] .boat svg {
+		animation: bob 1.25s step-end 4;
+	}
+
+	[data-awake] .light::before {
+		animation: blink 1.25s step-end 4;
+	}
+}
+
+@keyframes bob {
+	25% {
+		translate: 0 -4px;
+	}
+	75% {
+		translate: 0 4px;
+	}
+}
+
+@keyframes blink {
+	50% {
+		opacity: 0.4;
+	}
+}
+
+/* Las tintas de los dibujos de `sea-sprite.tsx` y, en mayúscula, las de `sea-heroes.ts`. */
+.s {
+	fill: #fff;
+}
+.j {
+	fill: #d5d5e4;
+}
+.m,
+.k {
+	fill: #3b2a22;
+}
+.h {
+	fill: #ad7f58;
+}
+.f {
+	fill: var(--lamp);
+}
+.r {
+	fill: var(--iris-9);
+}
+.g {
+	fill: #5c5c6b;
+}
+.o {
+	fill: var(--disc);
+}
+.c {
+	fill: var(--crater);
+}
+.n {
+	fill: var(--cloud);
+}
+.K {
+	fill: #2a2638;
+}
+.P {
+	fill: #f2c196;
+}
+.Q {
+	fill: #d0905f;
+}
+.O {
+	fill: #f07c1e;
+}
+.B {
+	fill: #2f4fb5;
+}
+.R {
+	fill: #d23a3a;
+}
+.Y {
+	fill: #f7cf3a;
+}
+.T {
+	fill: #e6bd5c;
+}
+.G {
+	fill: #3f9a55;
+}
+.E {
+	fill: #1f5f3f;
+}
+.N {
+	fill: #e88a93;
+}
+.C {
+	fill: #4fc3ff;
+}
+.D {
+	fill: #7a55e0;
+}
+.H {
+	fill: #4d4768;
+}
+.A {
+	fill: #c2571a;
+}
+.V {
+	fill: #20357f;
+}
+.W {
+	fill: #dc9a1f;
+}
+.S {
+	fill: #bd8a3c;
+}
+.I {
+	fill: #97243a;
+}
+.M {
+	fill: #6cc06c;
+}
+.U {
+	fill: #b95b76;
+}
+.X {
+	fill: #a09fba;
+}
+.L {
+	fill: #1f7fd6;
+}
+.F {
+	fill: #ffe98a;
+}
+.J {
+	fill: #f7b4b4;
+}
+.Z {
+	fill: #a98bf5;
+}

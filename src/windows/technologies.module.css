@@ -1,0 +1,46 @@
+/* Una tecla de ordenador antiguo. */
+.cap {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 4px;
+	height: 100%;
+	padding: 8px 4px;
+	font-size: var(--font-size-1);
+	text-align: center;
+	background: var(--gray-3);
+	border: 1px solid var(--gray-8);
+	box-shadow:
+		inset 2px 2px 0 var(--white-a9),
+		0 4px 0 var(--gray-8);
+}
+
+.key {
+	/* El hueco en el que se hunde. */
+	padding-bottom: 4px;
+}
+
+/* El ratón señala la tecla entera, que no se mueve: si no, en el borde temblaría. */
+@media (hover: hover) {
+	.key:hover .cap {
+		translate: 0 4px;
+		color: var(--iris-11);
+		box-shadow: inset 2px 2px 0 var(--gray-a5);
+	}
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+	.cap {
+		transition:
+			translate 80ms,
+			box-shadow 80ms;
+	}
+}
+
+:global(.dark) .cap {
+	background: var(--gray-5);
+	box-shadow:
+		inset 2px 2px 0 var(--white-a2),
+		0 4px 0 var(--gray-1);
+}

@@ -1,0 +1,291 @@
+html:has(.boot[open]) {
+	overflow: hidden;
+}
+
+/* Apagado espera 4 s y se enciende solo; encendido dura 6 s. Al acabar cada una actúa el script. */
+.boot {
+	background: radial-gradient(circle at 50% 40%, #23222b, #000 70%);
+	animation: wait 4s;
+}
+
+.boot[data-on] {
+	animation: leave 6s;
+}
+
+/* En `cqw`: el ordenador entero se encoge con la pantalla, también en un móvil tumbado. */
+.computer {
+	container-type: inline-size;
+	width: min(28rem, 100%, 100dvh - 6rem);
+	color: #7dffa0;
+	transform-origin: 50% 36%;
+}
+
+.monitor,
+.case {
+	background: linear-gradient(#e9e2cf, #cfc6ad);
+	box-shadow:
+		inset 0 0.6cqw #f7f2e4,
+		inset 0 -1cqw #a89f86,
+		inset 0.6cqw 0 #ddd5bf,
+		inset -0.6cqw 0 #b9b098;
+}
+
+.monitor {
+	width: 90cqw;
+	margin: auto;
+	padding: 5cqw 5cqw 7cqw;
+	border-radius: 3cqw 3cqw 1cqw 1cqw;
+}
+
+/* El cuello entre el monitor y la caja. */
+.monitor::after {
+	content: "";
+	position: absolute;
+	inset: 100% 32cqw auto;
+	height: 3cqw;
+	background: #8f876f;
+}
+
+.monitor,
+.screen {
+	position: relative;
+}
+
+.screen {
+	display: flex;
+	flex-direction: column;
+	gap: 1cqw;
+	aspect-ratio: 4 / 3;
+	padding: 4.5cqw;
+	border-radius: 5cqw / 6cqw;
+	background:
+		linear-gradient(115deg, #fff2 0 18%, transparent 30%),
+		radial-gradient(#141a17, #050706);
+	box-shadow:
+		inset 0 0 5cqw #000,
+		0 0 0 1.4cqw #8f876f,
+		0 0 0 2cqw #f7f2e4;
+	font-size: 4.5cqw;
+	line-height: 1.1;
+}
+
+.screen > * {
+	visibility: hidden;
+}
+
+/* Una tira con todos los años que solo deja ver uno: un contador de CSS animado falla en Safari. */
+.year {
+	height: 1em;
+	margin: auto;
+	overflow: clip;
+	font-size: 22cqw;
+	line-height: 1;
+	white-space: pre;
+}
+
+.year span {
+	display: block;
+	translate: 0 -32em;
+}
+
+.boot[data-on] {
+	.monitor {
+		filter: drop-shadow(0 0 8cqw #4dff7a40);
+	}
+
+	.screen {
+		background:
+			repeating-linear-gradient(#0000 0 0.5cqw, #0003 0.5cqw 0.75cqw),
+			radial-gradient(#0f3a22, #03110a);
+		text-shadow: 0 0 1.5cqw currentColor;
+	}
+
+	/* `visibility` y no `opacity`: lo que aún no se ve tampoco lo lee el lector. */
+	.screen > * {
+		visibility: visible;
+		animation: appear 0s 0.4s both;
+	}
+
+	.screen > :nth-child(2) {
+		animation-delay: 1.2s;
+	}
+
+	.screen > .year {
+		animation-delay: 1.9s;
+	}
+
+	.year span {
+		animation: count 2.3s 2s steps(32) both;
+	}
+
+	.bar::after {
+		animation: fill 4.1s 0.5s steps(16) both;
+	}
+}
+
+/* La barra verde: bloques que se llenan a saltos. */
+.bar {
+	height: 6cqw;
+	padding: 0.8cqw;
+	border: 0.5cqw solid;
+	box-shadow: 0 0 1.5cqw;
+}
+
+.bar::after {
+	content: "";
+	display: block;
+	height: 100%;
+	/* 16 bloques, los mismos que saltos da al llenarse. */
+	background: repeating-linear-gradient(
+		90deg,
+		currentColor 0 5%,
+		transparent 5% 6.25%
+	);
+}
+
+.case {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-top: 3cqw;
+	padding: 3.5cqw 5cqw;
+	border-radius: 1.5cqw;
+}
+
+/* La ranura del disquete. */
+.case::before {
+	content: "";
+	width: 34cqw;
+	height: 1.6cqw;
+	background: #2b2a26;
+	box-shadow: 0 0.5cqw #f7f2e4;
+}
+
+.power {
+	display: flex;
+	align-items: center;
+	gap: 2cqw;
+	min-height: 2.75rem;
+	padding: 1cqw 3cqw;
+	border-radius: 1cqw;
+	background: #d6ceb6;
+	box-shadow:
+		0 0.8cqw #8f876f,
+		inset 0 0.5cqw #f7f2e4;
+	color: #2b2a26;
+	font-size: 6.5cqw;
+}
+
+.boot[data-on] .power {
+	translate: 0 0.5cqw;
+	box-shadow: 0 0.3cqw #8f876f;
+}
+
+/* El piloto. */
+.power::before {
+	content: "";
+	width: 2.4cqw;
+	height: 2.4cqw;
+	border-radius: 50%;
+	background: #6b2a22;
+}
+
+.boot[data-on] .power::before {
+	background: #4dff7a;
+	box-shadow: 0 0 2cqw #4dff7a;
+}
+
+/* Con «reducir movimiento» se queda en la carga: sin acercarse, sin sacudida y sin destello. */
+@media (prefers-reduced-motion: no-preference) {
+	.boot[data-on] .computer {
+		animation: zoom 0.6s 4.6s ease-in forwards;
+	}
+
+	.boot[data-on] .screen {
+		animation: short 0.2s 5s steps(4) forwards;
+	}
+
+	/* Un solo destello: sube una vez y se va con todo el arranque. */
+	/* En el formulario: el fin de una animación del propio arranque es la señal de cerrar. */
+	.boot[data-on] form::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background: white;
+		/* Está desde que se enciende: sin esto, «Saltar» no se podría pulsar. */
+		pointer-events: none;
+		animation: flash 0.25s 5.05s ease-out both;
+	}
+
+	/* Al cerrarse, los iconos de la barra salen uno a uno: el retraso lo lleva cada `li`. */
+	html:has(.boot[open]) nav li {
+		opacity: 0;
+	}
+}
+
+@keyframes wait {
+}
+
+@keyframes leave {
+	88% {
+		opacity: 1;
+	}
+
+	to {
+		opacity: 0;
+	}
+}
+
+@keyframes appear {
+	from {
+		visibility: hidden;
+	}
+}
+
+@keyframes count {
+	from {
+		translate: 0;
+	}
+}
+
+@keyframes fill {
+	from {
+		clip-path: inset(0 100% 0 0);
+	}
+
+	to {
+		clip-path: inset(0);
+	}
+}
+
+@keyframes zoom {
+	to {
+		scale: 3.6;
+	}
+}
+
+/* Cortocircuito: la imagen se tuerce y se queda en una raya, como al apagar un tubo. */
+@keyframes short {
+	0% {
+		transform: translate(2cqw) skew(-12deg);
+	}
+
+	50% {
+		transform: translate(-3cqw) skew(9deg);
+	}
+
+	to {
+		transform: scaleY(0.03);
+		filter: brightness(4);
+	}
+}
+
+@keyframes flash {
+	from {
+		opacity: 0;
+	}
+
+	to {
+		opacity: 0.75;
+	}
+}
