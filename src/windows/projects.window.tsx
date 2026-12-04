@@ -1,18 +1,18 @@
 import { Button, Flex, Heading, Text } from "@radix-ui/themes";
 import Link from "next/link";
 
-import cookImage from "../../media/images/cook.jpg";
-import cvImage from "../../media/images/cv-online.jpg";
-import elTiempoImage from "../../media/images/eltiempo.webp";
-import logPoseImage from "../../media/images/logpose.jpg";
-import marvelImage from "../../media/images/marvel-challenge.webp";
-import michelinImage from "../../media/images/michelin-restaurant.webp";
-import mobileShopImage from "../../media/images/mobile-shop.jpg";
-import mozillaImage from "../../media/images/mozilla.webp";
-import netflixImage from "../../media/images/netflix.webp";
-import oldLogPoseImage from "../../media/images/onepiece-logpose.webp";
-import polymerImage from "../../media/images/polymer.webp";
-import trelloImage from "../../media/images/trello.webp";
+import cookImage from "../../media/proyectos/cook.webp";
+import cvImage from "../../media/proyectos/cv-online.webp";
+import elTiempoImage from "../../media/proyectos/eltiempo.webp";
+import logPoseImage from "../../media/proyectos/logpose.webp";
+import marvelImage from "../../media/proyectos/marvel-challenge.webp";
+import michelinImage from "../../media/proyectos/michelin-restaurant.webp";
+import mobileShopImage from "../../media/proyectos/mobile-shop.webp";
+import mozillaImage from "../../media/proyectos/mozilla.webp";
+import netflixImage from "../../media/proyectos/netflix.webp";
+import oldLogPoseImage from "../../media/proyectos/onepiece-logpose.webp";
+import polymerImage from "../../media/proyectos/polymer.webp";
+import trelloImage from "../../media/proyectos/trello.webp";
 import styles from "./projects.module.css";
 
 const GITHUB = "https://github.com/Fernando-Herrero";
