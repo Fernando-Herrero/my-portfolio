@@ -4,7 +4,13 @@ import { EnvelopeSimpleIcon, XIcon } from "@phosphor-icons/react";
 import { Button, Flex, Heading, IconButton } from "@radix-ui/themes";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import { type PointerEvent, useLayoutEffect, useState } from "react";
+import {
+	type PointerEvent,
+	useEffect,
+	useLayoutEffect,
+	useRef,
+	useState,
+} from "react";
 
 import { NameButton } from "@/components/name-button";
 import { Taskbar } from "@/components/taskbar";
@@ -33,9 +39,10 @@ function drag(
 	const move = ({ clientX, clientY }: MouseEvent) => {
 		// El punto agarrado no sale del escritorio: siempre se puede volver a coger.
 		const pointerX = Math.min(Math.max(clientX, area.left), area.right);
-		const pointerY = Math.min(clientY, area.bottom);
 		const x = pointerX - gripX - area.left;
-		const y = Math.max(pointerY - gripY - area.top, 0);
+		// Por abajo no se sale: el final de una ventana larga quedaría fuera.
+		const bottom = area.height - box.height;
+		const y = Math.max(Math.min(clientY - gripY - area.top, bottom), 0);
 
 		// En porcentaje: se recoloca sola si cambia el tamaño de la pantalla.
 		onMove({
@@ -92,8 +99,21 @@ export function Desktop() {
 		if (zoomed && icon && section) return zoomRects(icon, section);
 	}, [zoomed, zoomedTile]);
 
+	// Al cerrar, el foco pasa a la de delante; si no, se iría al principio de la página.
+	// Espera a que se pinte: con poco sitio, la de detrás está oculta hasta que pasa delante.
+	const refocus = useRef(false);
+	useEffect(() => {
+		const title = document.querySelector<HTMLElement>(
+			`main h2 a[href="/${active}"]`,
+		);
+		if (!refocus.current || !title) return;
+		refocus.current = false;
+		title.focus();
+	}, [opened, active]);
+
 	const close = (closed: string) => {
 		const rest = opened.filter((slug) => slug !== closed);
+		refocus.current = true;
 		setOpened(rest);
 		if (closed === active) router.push(`/${rest.at(-1)}`);
 	};
