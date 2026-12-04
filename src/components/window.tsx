@@ -9,6 +9,7 @@ import {
 
 type WindowProps = PropsWithChildren<{
 	title: ReactNode;
+	titleAs?: "h1" | "h2";
 	action?: ReactNode;
 	isActive?: boolean;
 	onTitlePointerDown?: PointerEventHandler<HTMLElement>;
@@ -18,6 +19,7 @@ type WindowProps = PropsWithChildren<{
 
 export function Window({
 	title,
+	titleAs = "h2",
 	action,
 	isActive = true,
 	onTitlePointerDown,
@@ -41,7 +43,7 @@ export function Window({
 				className={`text-white ${isActive ? "bg-iris-9" : "bg-gray-11 dark:bg-gray-8"} ${onTitlePointerDown ? "select-none sm:cursor-grab" : ""}`}
 				onPointerDown={onTitlePointerDown}
 			>
-				<Heading id={titleId} as="h2" size="2">
+				<Heading id={titleId} as={titleAs} size="2">
 					{title}
 				</Heading>
 				{action}
