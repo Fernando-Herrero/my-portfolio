@@ -1,0 +1,9 @@
+# Next deja la web en `out` como páginas ya hechas: no hace falta servidor.
+[build]
+command = "pnpm build"
+publish = "out"
+
+[build.environment]
+NODE_VERSION = "24.16.0"
+# El adaptador de Next de Netlify es para webs con servidor y choca con las páginas estáticas.
+NETLIFY_NEXT_PLUGIN_SKIP = "true"
