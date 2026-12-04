@@ -1,12 +1,13 @@
 "use client";
 
-import { EnvelopeSimpleIcon, XIcon } from "@phosphor-icons/react";
-import { Button, Flex, Heading, IconButton } from "@radix-ui/themes";
+import { XIcon } from "@phosphor-icons/react";
+import { Flex, Heading, IconButton } from "@radix-ui/themes";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import { drag, type Place } from "@/components/drag";
+import { HeaderLinks } from "@/components/header-links";
 import { NameButton } from "@/components/name-button";
 import { Taskbar } from "@/components/taskbar";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -87,18 +88,7 @@ export function Desktop() {
 						<NameButton />
 					</Heading>
 					<Flex align="center" gap="4">
-						<Button variant="outline" color="gray" asChild>
-							<Link
-								href="/contacto"
-								aria-current={active === "contacto" ? "page" : undefined}
-								// El dedo acierta en 44 px, aunque el dibujo sea menor.
-								// Si no cabe, se llega con «Escríbeme», en «Hola».
-								className="relative max-[20rem]:hidden before:absolute before:-inset-1.5 aria-[current]:bg-iris-9 aria-[current]:text-white"
-							>
-								<EnvelopeSimpleIcon aria-hidden />
-								<span className="max-sm:sr-only">Contacto</span>
-							</Link>
-						</Button>
+						<HeaderLinks isContact={active === "contacto"} />
 						<ThemeToggle />
 					</Flex>
 				</header>
