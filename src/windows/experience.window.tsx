@@ -40,7 +40,7 @@ const JOBS = [
 	},
 	{
 		company: "Eleven Code",
-		position: "Máster en Programación e Inteligencia Artificial",
+		position: "Máster en Desarrollo Web e Inteligencia Artificial",
 		dates: "2021 – 2022",
 		highlights: [],
 	},
