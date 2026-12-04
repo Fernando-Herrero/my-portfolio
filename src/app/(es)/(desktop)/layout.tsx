@@ -5,7 +5,7 @@ import { Sea } from "@/components/sea";
 export default function DesktopLayout({ children }: LayoutProps<"/">) {
 	return (
 		<>
-			<Boot />
+			<Boot lang="es" />
 			<Desktop />
 			{children}
 			<Sea />

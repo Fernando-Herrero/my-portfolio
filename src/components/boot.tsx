@@ -1,9 +1,28 @@
 import { VT323 } from "next/font/google";
 
+import type { Lang } from "@/i18n";
+
 import styles from "./boot.module.css";
 import { PowerButton } from "./boot-power";
 
 const pixelFont = VT323({ weight: "400", subsets: ["latin"] });
+
+const TEXT = {
+	es: {
+		name: "Arranque",
+		checks: ["React, TypeScript, Next.js: correcto", "LogPose: cargado"],
+		power: "Encender",
+		muted: "Entrar sin sonido",
+		skip: "Saltar",
+	},
+	en: {
+		name: "Startup",
+		checks: ["React, TypeScript, Next.js: OK", "LogPose: loaded"],
+		power: "Power on",
+		muted: "Enter without sound",
+		skip: "Skip",
+	},
+};
 
 // De 1994 a 2026, uno por línea.
 const YEARS = Array.from({ length: 33 }, (_, i) => 1994 + i).join("\n");
@@ -39,11 +58,13 @@ const OPEN_ON_FIRST_VISIT = `{
 	}
 }`;
 
-export function Boot() {
+export function Boot({ lang }: { lang: Lang }) {
+	const text = TEXT[lang];
+
 	return (
 		<>
 			<dialog
-				aria-label="Arranque"
+				aria-label={text.name}
 				className={`${pixelFont.className} ${styles.boot} h-dvh max-h-none w-screen max-w-none overflow-hidden text-white backdrop:bg-transparent`}
 				// El script añade `open` antes de que React arranque.
 				suppressHydrationWarning
@@ -55,8 +76,9 @@ export function Boot() {
 					<div className={styles.computer}>
 						<div className={styles.monitor}>
 							<div className={styles.screen}>
-								<p>&gt; React, TypeScript, Next.js: correcto</p>
-								<p>&gt; LogPose: cargado</p>
+								{text.checks.map((check) => (
+									<p key={check}>&gt; {check}</p>
+								))}
 								<p aria-hidden className={styles.year}>
 									<span>{YEARS}</span>
 								</p>
@@ -64,7 +86,7 @@ export function Boot() {
 							</div>
 						</div>
 						<div className={styles.case}>
-							<PowerButton className={styles.power}>Encender</PowerButton>
+							<PowerButton className={styles.power}>{text.power}</PowerButton>
 						</div>
 					</div>
 					{/* `relative`: por encima del ordenador cuando se acerca. */}
@@ -73,9 +95,9 @@ export function Boot() {
 							type="button"
 							className="min-h-11 underline disabled:hidden"
 						>
-							Entrar sin sonido
+							{text.muted}
 						</button>
-						<button className="min-h-11 underline">Saltar</button>
+						<button className="min-h-11 underline">{text.skip}</button>
 					</div>
 				</form>
 			</dialog>

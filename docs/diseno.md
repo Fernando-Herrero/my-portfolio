@@ -47,4 +47,4 @@ Correo y formulario con Netlify Forms, filtro de spam y aviso de privacidad. El 
 
 ## Idiomas
 
-Primero español. El inglés se añade antes de dar la web por terminada.
+Español en la raíz e inglés bajo `/en`, con las direcciones traducidas. Si el idioma del navegador no es el de la página, un aviso arriba ofrece el otro; nunca cambia solo. El CV en PDF va en los dos idiomas (`cv/build.sh`).

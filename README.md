@@ -1,6 +1,6 @@
 # Portfolio de Fernando Herrero
 
-Mi portfolio, montado como un escritorio con ventanas: Hola, LogPose, Proyectos, Sobre mí, Experiencia, Tecnologías y Contacto. Cada ventana tiene su propia dirección (`/proyectos`, `/contacto`…).
+Mi portfolio, montado como un escritorio con ventanas: Hola, LogPose, Proyectos, Sobre mí, Experiencia, Tecnologías y Contacto. Cada ventana tiene su propia dirección (`/proyectos`, `/contacto`…), y en inglés bajo `/en` (`/en/projects`, `/en/contact`…).
 
 En línea: [fernando-herrero.netlify.app](https://fernando-herrero.netlify.app)
 

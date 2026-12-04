@@ -3,11 +3,33 @@ import {
 	EnvelopeSimpleIcon,
 	GithubLogoIcon,
 	LinkedinLogoIcon,
+	TranslateIcon,
 } from "@phosphor-icons/react";
 import { Button, DropdownMenu, Flex, IconButton } from "@radix-ui/themes";
 import Link from "next/link";
 
-const CV = "/cv-fernando-herrero.pdf";
+import { href, type Lang } from "@/i18n";
+import { useLang } from "@/use-lang";
+
+const TEXT = {
+	es: {
+		cv: "/cv-fernando-herrero.pdf",
+		contact: "Contacto",
+		download: "Descargar CV",
+		menu: "Contacto y enlaces",
+	},
+	en: {
+		cv: "/cv-fernando-herrero-en.pdf",
+		contact: "Contact",
+		download: "Download CV",
+		menu: "Contact and links",
+	},
+};
+// El enlace al otro idioma va escrito en ese idioma.
+const OTHER = {
+	es: { lang: "en", short: "EN", name: "English" },
+	en: { lang: "es", short: "ES", name: "Español" },
+} as const satisfies Record<Lang, { lang: Lang; short: string; name: string }>;
 const LINKEDIN = "https://www.linkedin.com/in/fernando-herrero-nunez/";
 const GITHUB = "https://github.com/Fernando-Herrero";
 
@@ -15,12 +37,18 @@ const GITHUB = "https://github.com/Fernando-Herrero";
 const TOUCH = "relative before:absolute before:-inset-1.5";
 
 // En ordenador, todo a la vista. En móvil no cabe: el sobre abre un desplegable.
-export function HeaderLinks({ isContact }: { isContact: boolean }) {
+export function HeaderLinks({ active }: { active: string }) {
+	const lang = useLang();
+	const text = TEXT[lang];
+	const other = OTHER[lang];
+	// A la misma ventana en el otro idioma. Cambia el layout raíz: la página se carga entera.
+	const translation = href(other.lang, active);
+
 	return (
 		<>
 			<Flex gap="4" className="max-sm:hidden">
 				<Button variant="outline" color="gray" asChild>
-					<a href={CV} download>
+					<a href={text.cv} download>
 						<DownloadSimpleIcon aria-hidden />
 						CV
 					</a>
@@ -37,13 +65,24 @@ export function HeaderLinks({ isContact }: { isContact: boolean }) {
 				</IconButton>
 				<Button variant="outline" color="gray" asChild>
 					<Link
-						href="/contacto"
-						aria-current={isContact ? "page" : undefined}
+						href={href(lang, "contacto")}
+						aria-current={active === "contacto" ? "page" : undefined}
 						className="aria-[current]:bg-iris-9 aria-[current]:text-white"
 					>
 						<EnvelopeSimpleIcon aria-hidden />
-						Contacto
+						{text.contact}
 					</Link>
+				</Button>
+				<Button variant="outline" color="gray" asChild>
+					<a
+						href={translation}
+						hrefLang={other.lang}
+						lang={other.lang}
+						aria-label={other.name}
+					>
+						<TranslateIcon aria-hidden />
+						{other.short}
+					</a>
 				</Button>
 			</Flex>
 
@@ -52,7 +91,7 @@ export function HeaderLinks({ isContact }: { isContact: boolean }) {
 					<IconButton
 						variant="outline"
 						color="gray"
-						aria-label="Contacto y enlaces"
+						aria-label={text.menu}
 						// Si no cabe, se llega a Contacto con «Escríbeme», en «Hola».
 						className={`${TOUCH} max-[20rem]:hidden sm:hidden`}
 					>
@@ -67,15 +106,15 @@ export function HeaderLinks({ isContact }: { isContact: boolean }) {
 					}}
 				>
 					<DropdownMenu.Item asChild>
-						<Link href="/contacto">
+						<Link href={href(lang, "contacto")}>
 							<EnvelopeSimpleIcon aria-hidden />
-							Contacto
+							{text.contact}
 						</Link>
 					</DropdownMenu.Item>
 					<DropdownMenu.Item asChild>
-						<a href={CV} download>
+						<a href={text.cv} download>
 							<DownloadSimpleIcon aria-hidden />
-							Descargar CV
+							{text.download}
 						</a>
 					</DropdownMenu.Item>
 					<DropdownMenu.Item asChild>
@@ -88,6 +127,12 @@ export function HeaderLinks({ isContact }: { isContact: boolean }) {
 						<a href={GITHUB}>
 							<GithubLogoIcon aria-hidden />
 							GitHub
+						</a>
+					</DropdownMenu.Item>
+					<DropdownMenu.Item asChild>
+						<a href={translation} hrefLang={other.lang} lang={other.lang}>
+							<TranslateIcon aria-hidden />
+							{other.name}
 						</a>
 					</DropdownMenu.Item>
 				</DropdownMenu.Content>

@@ -1,6 +1,8 @@
 import { DatabaseIcon, GitBranchIcon } from "@phosphor-icons/react/dist/ssr";
 import { Heading } from "@radix-ui/themes";
 
+import { useLang } from "@/use-lang";
+
 import bullmq from "../../media/logos/bullmq.png";
 import javascript from "../../media/logos/javascript.svg";
 import jest from "../../media/logos/jest.svg";
@@ -25,7 +27,7 @@ import styles from "./technologies.module.css";
 
 const GROUPS = [
 	{
-		label: "Frontend",
+		label: { es: "Frontend", en: "Frontend" },
 		skills: [
 			{ name: "TypeScript", logo: typescript },
 			{ name: "JavaScript", logo: javascript },
@@ -37,7 +39,7 @@ const GROUPS = [
 		],
 	},
 	{
-		label: "Backend",
+		label: { es: "Backend", en: "Backend" },
 		skills: [
 			{ name: "Node.js", logo: nodejs },
 			{ name: "NestJS", logo: nestjs },
@@ -50,7 +52,7 @@ const GROUPS = [
 		],
 	},
 	{
-		label: "Calidad y entrega",
+		label: { es: "Calidad y entrega", en: "Quality and delivery" },
 		skills: [
 			{ name: "Vitest", logo: vitest },
 			{ name: "Jest", logo: jest },
@@ -64,10 +66,12 @@ const GROUPS = [
 ];
 
 export function TechnologiesWindow() {
+	const lang = useLang();
+
 	return GROUPS.map(({ label, skills }) => (
-		<div key={label}>
+		<div key={label.es}>
 			<Heading as="h3" size="4" mb="2">
-				{label}
+				{label[lang]}
 			</Heading>
 			{/* Tantas teclas por fila como quepan. */}
 			<ul className="grid grid-cols-[repeat(auto-fill,minmax(6.5rem,1fr))] gap-2">

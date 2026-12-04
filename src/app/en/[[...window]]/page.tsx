@@ -1,23 +1,24 @@
 import type { Metadata } from "next";
 
+import { enSlugs, slugOf } from "@/i18n";
 import { WINDOWS } from "@/windows/windows";
 
-type Props = PageProps<"/[[...window]]">;
+type Props = PageProps<"/en/[[...window]]">;
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-	return WINDOWS.map(({ slug }) => ({ window: slug ? [slug] : [] }));
+	return enSlugs().map((slug) => ({ window: slug ? [slug] : [] }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-	const slug = (await params).window?.[0];
+	const slug = slugOf("en", (await params).window?.[0] ?? "");
 	const current = WINDOWS.find((item) => item.slug === slug);
 
-	return current ? { title: `${current.title} · Fernando Herrero` } : {};
+	return current ? { title: `${current.title.en} · Fernando Herrero` } : {};
 }
 
-// Las ventanas las pinta el escritorio, que sigue montado al cambiar de dirección.
+// Como en español: las ventanas las pinta el escritorio.
 export default function WindowPage() {
 	return null;
 }

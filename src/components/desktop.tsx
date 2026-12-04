@@ -8,17 +8,24 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import { drag, type Place } from "@/components/drag";
 import { HeaderLinks } from "@/components/header-links";
+import { LanguageOffer } from "@/components/language-offer";
 import { NameButton } from "@/components/name-button";
 import { Taskbar } from "@/components/taskbar";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { useTiling } from "@/components/use-tiling";
 import { Window } from "@/components/window";
 import { zoomRects } from "@/components/zoom-rects";
+import { href, slugOf } from "@/i18n";
+import { useLang } from "@/use-lang";
 import { WINDOWS } from "@/windows/windows";
 
 export function Desktop() {
 	const router = useRouter();
-	const active = useParams<{ window?: string[] }>().window?.[0] ?? "";
+	const lang = useLang();
+	const active = slugOf(
+		lang,
+		useParams<{ window?: string[] }>().window?.[0] ?? "",
+	);
 	// En orden de apertura: la última es la que está delante.
 	const [opened, setOpened] = useState([...new Set(["", active])]);
 	const [lastActive, setLastActive] = useState(active);
@@ -43,13 +50,13 @@ export function Desktop() {
 	const zoomedTile = zoomed && tiles[zoomed];
 	// Antes de pintar: la ventana no llega a verse sin el marco. Se repite al encajarla: cambia de sitio.
 	useLayoutEffect(() => {
-		const link = `a[href="/${zoomed}"]`;
+		const link = `a[href="${href(lang, zoomed ?? "")}"]`;
 		const icon = document.querySelector(`:is(header, nav) ${link} svg`);
 		const section = document
 			.querySelector(`main h2 ${link}`)
 			?.closest("section");
 		if (zoomed && icon && section) return zoomRects(icon, section);
-	}, [zoomed, zoomedTile]);
+	}, [lang, zoomed, zoomedTile]);
 
 	// Al abrir o cerrar una, el foco pasa a la de delante: el lector anuncia su título y el teclado sigue ahí.
 	// Espera a que se pinte: con poco sitio, la de detrás está oculta hasta que pasa delante.
@@ -57,23 +64,24 @@ export function Desktop() {
 	const focused = useRef(active);
 	useEffect(() => {
 		const title = document.querySelector<HTMLElement>(
-			`main h2 a[href="/${active}"]`,
+			`main h2 a[href="${href(lang, active)}"]`,
 		);
 		if (!title || (focused.current === active && !refocus.current)) return;
 		focused.current = active;
 		refocus.current = false;
 		title.focus();
-	}, [opened, active]);
+	}, [lang, opened, active]);
 
 	const close = (closed: string) => {
 		const rest = opened.filter((slug) => slug !== closed);
 		refocus.current = true;
 		setOpened(rest);
-		if (closed === active) router.push(`/${rest.at(-1)}`);
+		if (closed === active) router.push(href(lang, rest.at(-1) ?? ""));
 	};
 
 	return (
 		<Flex direction="column" className="h-dvh overflow-clip">
+			<LanguageOffer active={active} />
 			<Flex
 				justify="between"
 				align="center"
@@ -88,7 +96,7 @@ export function Desktop() {
 						<NameButton />
 					</Heading>
 					<Flex align="center" gap="4">
-						<HeaderLinks isContact={active === "contacto"} />
+						<HeaderLinks active={active} />
 						<ThemeToggle />
 					</Flex>
 				</header>
@@ -142,12 +150,12 @@ export function Desktop() {
 							}}
 							title={
 								<Link
-									href={`/${slug}`}
+									href={href(lang, slug)}
 									draggable={false}
 									// Detrás, el enlace ocupa toda la ventana: un clic la trae delante.
 									className={isActive ? "" : "after:absolute after:inset-0"}
 								>
-									{title}
+									{title[lang]}
 								</Link>
 							}
 							action={
@@ -157,7 +165,7 @@ export function Desktop() {
 										variant="ghost"
 										// El dedo acierta en 44 px, aunque el dibujo sea menor.
 										className="relative z-1 text-white before:absolute before:-inset-1.5"
-										aria-label={`Cerrar ${title}`}
+										aria-label={`${lang === "es" ? "Cerrar" : "Close"} ${title[lang]}`}
 										onClick={() => close(slug)}
 									>
 										<XIcon aria-hidden />
