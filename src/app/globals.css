@@ -33,3 +33,21 @@ html:not([data-era="2026"]) [data-only="2026"],
 html:is([data-era="2004"], [data-era="2026"]) [data-only="1994"] {
 	display: none;
 }
+
+/* En 1994, flecha y manita de píxeles; los dibujos, en `public/`. */
+html:not([data-era="2004"], [data-era="2026"]) {
+	cursor:
+		url("/cursor-1994.svg") 0 0,
+		auto;
+
+	& :is(a, button, label, summary) {
+		cursor:
+			url("/cursor-1994-hand.svg") 10 0,
+			pointer;
+	}
+
+	/* Para escribir, la barrita de siempre. */
+	& :is(input, textarea) {
+		cursor: auto;
+	}
+}
