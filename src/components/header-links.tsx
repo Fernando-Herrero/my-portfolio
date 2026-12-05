@@ -3,6 +3,7 @@ import {
 	EnvelopeSimpleIcon,
 	GithubLogoIcon,
 	LinkedinLogoIcon,
+	ListIcon,
 	TranslateIcon,
 } from "@phosphor-icons/react";
 import { Button, DropdownMenu, Flex, IconButton } from "@radix-ui/themes";
@@ -16,13 +17,13 @@ const TEXT = {
 		cv: "/cv-fernando-herrero.pdf",
 		contact: "Contacto",
 		download: "Descargar CV",
-		menu: "Contacto y enlaces",
+		menu: "Menú",
 	},
 	en: {
 		cv: "/cv-fernando-herrero-en.pdf",
 		contact: "Contact",
 		download: "Download CV",
-		menu: "Contact and links",
+		menu: "Menu",
 	},
 };
 // El enlace al otro idioma va escrito en ese idioma.
@@ -36,7 +37,7 @@ const GITHUB = "https://github.com/Fernando-Herrero";
 // El dedo acierta en 44 px, aunque el dibujo sea menor.
 const TOUCH = "relative before:absolute before:-inset-1.5";
 
-// En ordenador, todo a la vista. En móvil no cabe: el sobre abre un desplegable.
+// En ordenador, todo a la vista. En móvil no cabe: va en un menú, por secciones.
 export function HeaderLinks({ active }: { active: string }) {
 	const lang = useLang();
 	const text = TEXT[lang];
@@ -95,7 +96,7 @@ export function HeaderLinks({ active }: { active: string }) {
 						// Si no cabe, se llega a Contacto con «Escríbeme», en «Hola».
 						className={`${TOUCH} max-[20rem]:hidden sm:hidden`}
 					>
-						<EnvelopeSimpleIcon aria-hidden />
+						<ListIcon aria-hidden />
 					</IconButton>
 				</DropdownMenu.Trigger>
 				<DropdownMenu.Content
@@ -111,6 +112,7 @@ export function HeaderLinks({ active }: { active: string }) {
 							{text.contact}
 						</Link>
 					</DropdownMenu.Item>
+					<DropdownMenu.Separator />
 					<DropdownMenu.Item asChild>
 						<a href={text.cv} download>
 							<DownloadSimpleIcon aria-hidden />
@@ -129,6 +131,7 @@ export function HeaderLinks({ active }: { active: string }) {
 							GitHub
 						</a>
 					</DropdownMenu.Item>
+					<DropdownMenu.Separator />
 					<DropdownMenu.Item asChild>
 						<a href={translation} hrefLang={other.lang} lang={other.lang}>
 							<TranslateIcon aria-hidden />
