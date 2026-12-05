@@ -7,3 +7,14 @@ publish = "out"
 NODE_VERSION = "24.16.0"
 # El adaptador de Next de Netlify es para webs con servidor y choca con las páginas estáticas.
 NETLIFY_NEXT_PLUGIN_SKIP = "true"
+
+# Next deja la imagen al compartir sin extensión: sin esto Netlify no sabe que es un PNG.
+[[headers]]
+for = "/opengraph-image*"
+[headers.values]
+Content-Type = "image/png"
+
+[[headers]]
+for = "/en/opengraph-image"
+[headers.values]
+Content-Type = "image/png"

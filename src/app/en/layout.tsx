@@ -7,6 +7,8 @@ import { Root } from "@/components/root";
 import { Sea } from "@/components/sea";
 
 export const metadata: Metadata = {
+	// Las direcciones de la imagen al compartir tienen que ser completas.
+	metadataBase: new URL("https://fernando-herrero.netlify.app"),
 	title: "Fernando Herrero · Full stack developer",
 	description:
 		"Portfolio of Fernando Herrero, full stack developer. React, Next.js, TypeScript and NestJS.",
