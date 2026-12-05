@@ -1,0 +1,181 @@
+/* Marco de las ventanas (`window.tsx`) y barra de abajo (`taskbar.tsx`) de cada época. Sin época, 1994. */
+
+/* La X de cerrar, un botón con fondo de 24 px en todas las épocas (sola, la de Radix mide 12). */
+[data-titlebar] button {
+	width: 24px;
+	height: 24px;
+	margin: 0;
+}
+
+/* 1994: ventanas en relieve con el título que se aclara hacia la derecha, y bandeja gris. */
+html:not([data-era="2004"], [data-era="2026"]) {
+	--raised:
+		inset -1px -1px 0 rgb(0 0 0 / 0.55), inset 1px 1px 0 rgb(255 255 255 / 0.5),
+		inset -2px -2px 0 rgb(0 0 0 / 0.2), inset 2px 2px 0 rgb(255 255 255 / 0.2);
+	--sunken:
+		inset 1px 1px 0 rgb(0 0 0 / 0.55), inset -1px -1px 0 rgb(255 255 255 / 0.5);
+
+	[data-frame] {
+		border: 0;
+		padding: 3px;
+		box-shadow:
+			var(--raised),
+			4px 4px 0 var(--gray-a5);
+	}
+
+	[data-titlebar] {
+		background-image: linear-gradient(to right, rgb(0 0 0 / 0.35), transparent);
+	}
+
+	[data-titlebar] button {
+		color: var(--gray-12);
+		background-color: var(--gray-3);
+		box-shadow: var(--raised);
+	}
+
+	[data-titlebar] button:active {
+		box-shadow: var(--sunken);
+	}
+
+	[data-tray] {
+		border: 0;
+		padding: 2px;
+		box-shadow: var(--raised);
+	}
+
+	[data-tray] a[aria-current] {
+		box-shadow: var(--sunken);
+	}
+}
+
+/* 2004: marco azul de esquinas redondas, título de gel y X roja abombada. La barra, una franja azul brillante. */
+html[data-era="2004"] {
+	--gel: linear-gradient(
+		rgb(255 255 255 / 0.4),
+		rgb(255 255 255 / 0.1) 45%,
+		transparent 50%,
+		rgb(0 0 0 / 0.12)
+	);
+
+	[data-frame] {
+		--frame: var(--iris-9);
+
+		overflow: clip;
+		border: 3px solid var(--frame);
+		border-top: 0;
+		border-radius: 8px 8px 0 0;
+		box-shadow: 0 6px 16px rgb(0 0 0 / 0.3);
+	}
+
+	[data-frame][data-active="false"] {
+		--frame: var(--gray-11);
+	}
+
+	&.dark [data-frame][data-active="false"] {
+		--frame: var(--gray-8);
+	}
+
+	[data-titlebar] {
+		background: var(--gel) var(--frame);
+		text-shadow: 1px 1px 1px rgb(0 0 0 / 0.4);
+	}
+
+	[data-titlebar] button {
+		border: 1px solid rgb(255 255 255 / 0.8);
+		border-radius: 4px;
+		color: white;
+		background: var(--gel) var(--red-9);
+	}
+
+	[data-titlebar] button:hover {
+		background-color: var(--red-10);
+	}
+
+	[data-tray] {
+		border: 0;
+		border-radius: 8px;
+		padding: 2px;
+		color: white;
+		background: var(--gel) var(--iris-9);
+		box-shadow: 0 2px 6px rgb(0 0 0 / 0.3);
+	}
+
+	[data-tray] a {
+		border-radius: 6px;
+	}
+
+	[data-tray] a:hover {
+		background-color: rgb(255 255 255 / 0.2);
+	}
+
+	[data-tray] a[aria-current] {
+		background-color: rgb(0 0 0 / 0.25);
+		box-shadow: inset 1px 1px 3px rgb(0 0 0 / 0.4);
+	}
+}
+
+/* 2026: cristal esmerilado de esquinas grandes, sin barra de color en el título. La barra, un dock flotante. */
+html[data-era="2026"] {
+	--glass: color-mix(in oklab, var(--window) 75%, transparent);
+
+	[data-frame] {
+		overflow: clip;
+		border: 1px solid var(--gray-a5);
+		border-radius: 20px;
+		background-color: var(--glass);
+		backdrop-filter: blur(24px) saturate(1.5);
+		box-shadow:
+			0 24px 48px -16px rgb(0 0 0 / 0.35),
+			inset 0 1px 0 rgb(255 255 255 / 0.2);
+	}
+
+	[data-titlebar] {
+		background: none;
+		color: var(--gray-12);
+	}
+
+	[data-frame][data-active="false"] [data-titlebar] {
+		color: var(--gray-11);
+	}
+
+	[data-titlebar] button {
+		border-radius: 9999px;
+		color: inherit;
+		background-color: var(--gray-a3);
+	}
+
+	[data-titlebar] button:hover {
+		color: white;
+		background-color: var(--red-9);
+	}
+
+	[data-tray] {
+		padding: 2px;
+		border: 1px solid var(--gray-a5);
+		border-radius: 24px;
+		background-color: var(--glass);
+		backdrop-filter: blur(24px) saturate(1.5);
+		box-shadow: 0 12px 32px -8px rgb(0 0 0 / 0.3);
+	}
+
+	/* En móvil la barra va justa en una fila: el hueco extra, solo desde 768 px. */
+	@media (width >= 768px) {
+		[data-tray] {
+			gap: 4px;
+			padding: 6px;
+		}
+	}
+
+	[data-tray] a {
+		border-radius: 18px;
+	}
+
+	[data-tray] a:hover {
+		background-color: var(--gray-a3);
+	}
+
+	[data-tray] a[aria-current] {
+		color: var(--accent-11);
+		background-color: var(--accent-a4);
+	}
+}

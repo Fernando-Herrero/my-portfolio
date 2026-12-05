@@ -19,6 +19,7 @@ export function Taskbar({ active }: { active: string }) {
 				className="relative"
 			>
 				<ul
+					data-tray
 					// Con la letra grande pasa a otra fila en vez de salirse.
 					className="flex flex-wrap justify-center border border-gray-8 bg-(--window)"
 				>

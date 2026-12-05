@@ -1,5 +1,6 @@
 @import "tw-preset-radix";
 @import "./eras.css";
+@import "./era-frames.css";
 
 /* Un móvil tumbado: cabecera y barra se aprietan para dejar sitio a la ventana. */
 @custom-variant short (@media (height < 30rem));

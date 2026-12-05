@@ -32,6 +32,9 @@ export function Window({
 	return (
 		<section
 			aria-labelledby={titleId}
+			// El marco de cada época, en `era-frames.css`.
+			data-frame
+			data-active={isActive}
 			className={`flex flex-col border border-gray-8 bg-(--window) shadow-[4px_4px_0_var(--gray-a5)] ${isActive ? "" : "dark:border-gray-10"} ${className}`}
 			style={style}
 		>
@@ -40,6 +43,7 @@ export function Window({
 				align="center"
 				px="3"
 				py="2"
+				data-titlebar
 				className={`text-white ${isActive ? "bg-iris-9" : "bg-gray-11 dark:bg-gray-8"} ${onTitlePointerDown ? "select-none sm:cursor-grab" : ""}`}
 				onPointerDown={onTitlePointerDown}
 			>
