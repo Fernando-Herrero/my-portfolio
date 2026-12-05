@@ -89,7 +89,8 @@ export function Desktop() {
 	};
 
 	return (
-		<IconContext.Provider value={{ weight: WEIGHT[era] }}>
+		// El valor sustituye al de Phosphor entero: sin `size`, los iconos miden 0.
+		<IconContext.Provider value={{ size: "1em", weight: WEIGHT[era] }}>
 			<Flex direction="column" className="h-dvh overflow-clip">
 				<LanguageOffer active={active} />
 				<Flex
