@@ -1,0 +1,36 @@
+% Estilo común del CV en PDF (español e inglés). Se compila con `cv/build.sh`.
+\ProvidesPackage{cv}
+\RequirePackage[T1]{fontenc}
+\RequirePackage[sups]{XCharter}
+\RequirePackage[protrusion=true,expansion=true]{microtype}
+\RequirePackage[margin=14mm,top=12mm,bottom=12mm]{geometry}
+\RequirePackage{xcolor,enumitem,titlesec,tabularx,fontawesome5}
+\RequirePackage[hidelinks,pdftitle={CV · Fernando Herrero Nuñez},pdfauthor={Fernando Herrero Nuñez}]{hyperref}
+\definecolor{accent}{HTML}{5B5BD6}
+\definecolor{muted}{HTML}{6B6B7B}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\linespread{1.08}
+\titleformat{\section}{\color{accent}\scshape\large\bfseries}{}{0pt}{}[{\color{accent!30}\titlerule}]
+\titlespacing*{\section}{0pt}{9pt}{4pt}
+\setlist[itemize]{beginpenalty=10000,label={\color{accent}\textbullet},leftmargin=12pt,itemsep=1pt,topsep=2pt,parsep=0pt}
+
+% \cvheader{ciudad}
+\newcommand{\cvheader}[1]{%
+{\color{accent}\rule[-1pt]{3pt}{58pt}}\hspace{8pt}%
+\begin{minipage}[b]{0.9\linewidth}
+{\fontsize{24}{26}\selectfont\bfseries Fernando Herrero Nuñez}\\[2pt]
+{\color{accent}\large Fullstack Developer}\\[3pt]
+{\small\color{muted}\faMapMarker*\ #1 \quad
+\faEnvelope[regular]\ \href{mailto:herrerofernando.94@gmail.com}{herrerofernando.94@gmail.com} \quad
+\faPhone\ \href{tel:+34636325089}{+34 636 325 089}\\
+\faLinkedin\ \href{https://www.linkedin.com/in/fernando-herrero-nunez/}{linkedin.com/in/fernando-herrero-nunez} \quad
+\faGithub\ \href{https://github.com/Fernando-Herrero}{github.com/Fernando-Herrero}}
+\end{minipage}}
+
+% \job{empresa}{lugar}{puesto}{fechas} y \edu{centro}{lugar}{título}{fechas}
+\newcommand{\job}[4]{\par\vspace{4pt}\parbox{\linewidth}{\textbf{\large #1}\hfill{\color{muted}\small #2}\\{\color{accent}\itshape #3}\hfill{\color{muted}\small #4}}\par\nopagebreak\vspace{-2pt}}
+\newcommand{\edu}[4]{\par\textbf{#1}\hfill{\color{muted}\small #2}\\{#3}\hfill{\color{muted}\small #4}\par\vspace{2pt}}
+% \project{nombre}{subtítulo}
+\newcommand{\project}[2]{\textbf{\large #1}\\{\color{accent}\itshape #2}}

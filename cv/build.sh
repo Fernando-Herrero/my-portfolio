@@ -1,9 +1,12 @@
 #!/bin/sh
-# Convierte el CV en PDF con Chrome (con la letra del sistema, la de Mac), en español y en inglés.
+# Compila el CV en PDF con LaTeX (TeX Live), en español y en inglés; los PDF van a `public/`.
+set -e
 cd "$(dirname "$0")"
+tmp=$(mktemp -d)
 for lang in es en; do
 	pdf=../public/cv-fernando-herrero.pdf
 	[ "$lang" = en ] && pdf=../public/cv-fernando-herrero-en.pdf
-	"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --disable-gpu --user-data-dir="$(mktemp -d)" \
-		--no-pdf-header-footer --print-to-pdf="$pdf" "cv.$lang.html"
+	pdflatex -interaction=nonstopmode -halt-on-error -output-directory="$tmp" "cv.$lang.tex" >/dev/null
+	cp "$tmp/cv.$lang.pdf" "$pdf"
 done
+rm -r "$tmp"

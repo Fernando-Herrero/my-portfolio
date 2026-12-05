@@ -1,0 +1,92 @@
+% Fuente del CV en español; el estilo está en cv.sty. Se compila con `cv/build.sh` y el PDF va a `public/`.
+\documentclass[10pt,a4paper]{article}
+\usepackage[spanish]{babel}
+\usepackage{cv}
+
+\begin{document}
+
+\cvheader{Madrid, España}
+
+\section{Perfil}
+Fullstack Developer con foco en el producto, construyo experiencias de usuario sólidas en el frontend y me involucro en backend. Tras varios años trabajando en un entorno internacional, en Manchester, donde desarrollé disciplina y capacidad para resolver problemas bajo presión, descubrí mi vocación por la tecnología.
+
+Me formé en programación mediante un máster en Desarrollo Web e Inteligencia Artificial, y trabajo con una mentalidad orientada al producto, priorizando siempre el impacto real en el usuario. Actualmente trabajo en Minsait, en la sección de proyectos electorales de Indra, desarrollando frontend y backend con TypeScript, Next.js, NestJS, MongoDB y contratos tipados end-to-end. El aprendizaje continuo forma parte de mi rutina profesional y de mi forma de entender el desarrollo de software.
+
+\section{Tecnologías}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\textbf{Frontend} & TypeScript · JavaScript · React · Next.js · TanStack · Tailwind CSS · Storybook\\
+\textbf{Backend} & Node.js · NestJS · MongoDB · Redis · BullMQ · oRPC · Zod · AWS S3\\
+\textbf{Calidad y entrega} & Vitest · Jest · Testing Library · Testcontainers · Playwright · Turborepo · CI/CD
+\end{tabularx}
+
+\section{Experiencia profesional}
+\job{Minsait}{Madrid, España}{Frontend Developer}{Abril 2026 – Actualidad}
+\begin{itemize}
+\item Desarrollo fullstack en repositorios monorepo y Turborepo con Next.js + NestJS entre otras tecnologías.
+\item Construcción de interfaces multi-tenant con React, TypeScript y Tailwind, con componentes reutilizables, Storybook y foco en accesibilidad.
+\item Backend y contratos tipados end-to-end con NestJS, oRPC, Zod y MongoDB.
+\item Colas y tareas en segundo plano con Redis y BullMQ, y almacenamiento de ficheros en AWS S3.
+\item Integración frontend–backend en tiempo real, consumo de APIs tipadas y gestión de estado con TanStack Query/Form y Radix UI.
+\item Coordinación estrecha con el equipo de diseño, Sistemas y el equipo de backend, alineando contratos y prioridades entre varios equipos dentro de un mismo producto.
+\item Gestión de trabajo bajo alta presión; desarrollo y despliegue de las webs el mismo día de la jornada electoral, con desplazamientos al centro de operaciones y coordinación en remoto/on-site según el proceso.
+\item Testing unitario, de integración y end-to-end con Vitest, Testcontainers y Playwright.
+\item Trabajo en equipo Agile, con CI/CD, type-check, lint y releases versionados con changesets.
+\end{itemize}
+
+\job{Rocket418}{Madrid, España}{Frontend Developer}{Dic 2022 – Ene 2026}
+\begin{itemize}
+\item Desarrollo de interfaces web dinámicas y responsivas aplicando diseño mobile-first, con especial atención a la experiencia de usuario y accesibilidad.
+\item Implementación de sistemas de diseño y creación de componentes reutilizables con React, JavaScript, TypeScript, HTML5, CSS3 y Tailwind CSS, priorizando mantenibilidad y escalabilidad.
+\item Colaboración estrecha con el equipo de diseño, trabajando con Figma para respetar y mejorar el UX y asegurar coherencia visual y funcional.
+\item Refactorización y mejora de código legacy, reduciendo complejidad y mejorando la calidad del código en aplicaciones existentes.
+\item Optimización de rendimiento y tiempos de carga en aplicaciones reales mediante buenas prácticas frontend.
+\item Integración y consumo de APIs REST, manejo de estado con hooks, context y patrones avanzados.
+\item Participación activa en proyectos bajo metodologías ágiles, con enfoque en impacto real sobre el usuario final.
+\item Deploy y mantenimiento en producción con Vercel, Netlify y pipelines CI/CD.
+\item React Hook Form y Zod para implementación de validación avanzada de formularios.
+\item Aprendizaje continuo aplicado directamente al proyecto y al día a día del equipo.
+\item Implementación de testing en aplicaciones frontend utilizando Jest y React Testing Library.
+\end{itemize}
+
+\job{Archie’s}{Manchester, Inglaterra}{Manager de cocina}{Feb 2020 – Oct 2022}
+\begin{itemize}
+\item Liderazgo y coordinación de equipos, fomentando un ambiente colaborativo y orientado al rendimiento.
+\item Gestión de inventario y recursos, optimizando materiales y reduciendo desperdicios.
+\item Cumplimiento estricto de normas de higiene y seguridad alimentaria (APPCC).
+\item Planificación de turnos y organización de tareas para asegurar un servicio fluido.
+\item Resolución de problemas bajo presión, garantizando calidad incluso en picos de demanda.
+\item Comunicación efectiva con el equipo, facilitando el trabajo conjunto.
+\item Adaptabilidad a entornos dinámicos y cambios de última hora.
+\item Gestión de equipos multiculturales, promoviendo un entorno inclusivo y productivo.
+\end{itemize}
+
+\job{Archie’s}{Manchester, Inglaterra}{Ayudante de cocina}{Ene 2019 – Feb 2020}
+\begin{itemize}
+\item Apoyo en la preparación de alimentos, cuidando cada proceso con atención al detalle.
+\item Cumplimiento de normas de higiene y seguridad alimentaria.
+\item Organización y trabajo en equipo para mantener un flujo de cocina eficiente.
+\item Aprendizaje continuo de técnicas y procesos culinarios.
+\item Adaptabilidad y eficacia bajo presión en momentos de alta demanda.
+\item Comunicación clara con chefs y compañeros para asegurar un servicio fluido.
+\end{itemize}
+
+\section{Proyecto personal}
+\project{LogPose}{Web para fans de One Piece}
+\begin{itemize}
+\item Monorepo con Turborepo: frontend con Next.js, React y TypeScript, y backend con NestJS, MongoDB y Cloudinary, unidos con contratos tipados end-to-end (oRPC y Zod).
+\item Seguimiento de 1180 episodios con experiencia, niveles y avatares desbloqueables.
+\item Comunidad de fans: publicaciones con imágenes, comentarios, seguidores y notificaciones.
+\item TanStack Query y TanStack Form, animaciones con GSAP y Lenis, y tres idiomas (español, inglés y japonés) con i18next.
+\item Primera versión en React y Tailwind CSS, rehecha desde cero al aprender backend.
+\end{itemize}
+
+\section{Educación}
+\edu{Eleven Code}{Madrid, España}{Máster en Desarrollo Web e Inteligencia Artificial}{2021 – 2022}
+\edu{Formación adicional en backend}{Madrid, España}{Node.js, Express, PostgreSQL y MongoDB.}{2026}
+\edu{Universidad Autónoma de Madrid}{Madrid, España}{Diplomatura en Nutrición Humana y Dietética}{2014 – 2018}
+\edu{IES Pérez Galdós}{Madrid, España}{Técnico Superior en Actividades Físicas y Deportivas}{2012 – 2014}
+
+\section{Idiomas}
+\textbf{Español:} Nativo \qquad \textbf{Inglés:} Intermedio / Avanzado
+
+\end{document}
