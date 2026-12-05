@@ -7,6 +7,8 @@ import {
 } from "react";
 
 import { type Tiles, tileWindows } from "@/components/desktop/tile";
+import { href } from "@/i18n";
+import { useLang } from "@/use-lang";
 import { WINDOWS } from "@/windows/windows";
 
 /** Dónde va cada ventana abierta. `moved` son los sitios donde las soltó la persona. */
@@ -16,6 +18,7 @@ export function useTiling(
 	dragged: string | undefined,
 	onResize: () => void,
 ) {
+	const lang = useLang();
 	const mainRef = useRef<HTMLElement>(null);
 	const [tiles, setTiles] = useState<Tiles>({});
 
@@ -25,7 +28,7 @@ export function useTiling(
 
 		const open = opened.flatMap((slug) => {
 			const section = main
-				.querySelector(`h2 a[href="/${slug}"]`)
+				.querySelector(`h2 a[href="${href(lang, slug)}"]`)
 				?.closest("section");
 			if (!section) return [];
 			const place = WINDOWS.find((item) => item.slug === slug)?.place;
