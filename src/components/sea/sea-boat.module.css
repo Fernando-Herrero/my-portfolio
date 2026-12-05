@@ -103,7 +103,7 @@
 	}
 }
 
-/* Las tintas de los dibujos de `sea-sprite.tsx` y, en mayúscula, las de `sea-heroes.ts`. */
+/* Las tintas de los dibujos de `sea-sprite.tsx` y `heroes/`. */
 .s {
 	fill: #fff;
 }
@@ -212,6 +212,22 @@
 }
 .Z {
 	fill: #a98bf5;
+}
+/* Pelaje de Donkey Kong y su sombra, y el verde oliva del Jefe Maestro. */
+.a {
+	fill: #8b4a1f;
+}
+.q {
+	fill: #8f4317;
+}
+.i {
+	fill: #6f7d3c;
+}
+.l {
+	fill: #47532a;
+}
+.p {
+	fill: #9aa85e;
 }
 
 /* El halo de píxeles es de 1994: las otras épocas traen el suyo. */

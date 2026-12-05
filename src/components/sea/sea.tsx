@@ -2,11 +2,13 @@
 
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
+import { useEra } from "@/use-era";
+
 import * as ERA_2004 from "./2004/sea-2004";
 import * as ERA_2026 from "./2026/sea-2026";
+import { HEROES } from "./heroes";
 
 import boatStyles from "./sea-boat.module.css";
-import { HEROES } from "./sea-heroes";
 import heroStyles from "./sea-heroes.module.css";
 import { useLogPoseCourse } from "./sea-logpose";
 import skyStyles from "./sea-sky.module.css";
@@ -50,7 +52,8 @@ export function Sea() {
 	const isBound = useLogPoseCourse();
 	const { isSteering, isNear } = useSteer(boat);
 	const dip = useTricks(boat, light, flyer);
-	const hero = HEROES[(dip.count - 1) % HEROES.length];
+	const heroes = HEROES[useEra()];
+	const hero = heroes[(dip.count - 1) % heroes.length];
 
 	useEffect(() => {
 		// Cada gesto despierta el mar unos segundos.
@@ -78,6 +81,15 @@ export function Sea() {
 			// El mar despierta también cuando el barco pone rumbo.
 			onTransitionRun={() => setIsAwake(true)}
 		>
+			{/* Redondea los píxeles de los muñecos de 2004 (`sea-heroes.module.css`): difumina y vuelve a cortar el borde. */}
+			<svg width="0" height="0" className="absolute">
+				<filter id="hero-round">
+					<feGaussianBlur stdDeviation="1.5" />
+					<feComponentTransfer>
+						<feFuncA type="discrete" tableValues="0 1" />
+					</feComponentTransfer>
+				</filter>
+			</svg>
 			<div className={styles.sky}>
 				{/* En un `span`: así no cuentan para el `nth-of-type` de las nubes. */}
 				<span className="contents">
