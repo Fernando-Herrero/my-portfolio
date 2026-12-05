@@ -8,11 +8,11 @@ import {
 	TextArea,
 	TextField,
 } from "@radix-ui/themes";
-import { CheckCircleIcon } from "@phosphor-icons/react";
 import { type SubmitEvent, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 
 import { useLang } from "@/use-lang";
+import { SentBadge } from "@/windows/sent-badge";
 
 const EMAIL = "herrerofernando.94@gmail.com";
 
@@ -93,12 +93,7 @@ export function ContactWindow() {
 			</Text>
 			{status === "sent" ? (
 				<Flex direction="column" align="start" gap="3">
-					<CheckCircleIcon
-						size={48}
-						weight="fill"
-						className="text-green-9"
-						aria-hidden
-					/>
+					<SentBadge />
 					{/* El foco viene aquí para que el lector de pantalla lo lea. */}
 					<Text
 						as="p"

@@ -44,3 +44,39 @@
 		inset 2px 2px 0 var(--white-a2),
 		0 4px 0 var(--gray-1);
 }
+
+/* 2004: teclas de gel, translúcidas y con brillo arriba. */
+:global(html[data-era="2004"]) .cap {
+	border-color: var(--iris-a7);
+	border-radius: 10px;
+	background: linear-gradient(
+			rgb(255 255 255 / 0.45),
+			rgb(255 255 255 / 0.08) 50%,
+			transparent 50%
+		)
+		var(--iris-a3);
+	box-shadow:
+		inset 0 1px 0 rgb(255 255 255 / 0.6),
+		0 4px 0 var(--iris-a6);
+}
+
+/* 2026: planas y bajas; al pasar el ratón se levantan con un halo suave. */
+:global(html[data-era="2026"]) .cap {
+	border-color: var(--gray-a4);
+	border-radius: 14px;
+	background: var(--gray-a2);
+	box-shadow: none;
+}
+
+@media (hover: hover) {
+	:global(html[data-era="2004"]) .key:hover .cap {
+		box-shadow: inset 0 2px 4px var(--iris-a6);
+	}
+
+	:global(html[data-era="2026"]) .key:hover .cap {
+		translate: 0 -2px;
+		box-shadow:
+			0 0 0 1px var(--iris-a6),
+			0 8px 24px -6px var(--iris-a8);
+	}
+}

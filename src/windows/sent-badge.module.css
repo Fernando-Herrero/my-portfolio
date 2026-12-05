@@ -1,0 +1,70 @@
+/* 1994: «+1UP» de videojuego, en verde, con sombra dura y parpadeo a saltos. */
+.oneUp {
+	display: block;
+	font: bold 2.5rem/1 monospace;
+	color: var(--green-9);
+	text-shadow: 3px 3px 0 black;
+}
+
+/* 2004: aviso de logro, una pastilla oscura con trofeo. */
+.achievement {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 8px 20px 8px 8px;
+	border-radius: 9999px;
+	color: white;
+	background: linear-gradient(rgb(255 255 255 / 0.25), transparent 50%)
+		var(--gray-12);
+	box-shadow: 0 4px 12px rgb(0 0 0 / 0.35);
+}
+
+.achievement svg {
+	padding: 6px;
+	border-radius: 50%;
+	color: var(--amber-9);
+	background: var(--gray-11);
+	box-sizing: content-box;
+}
+
+:global(.dark) .achievement {
+	background-color: var(--gray-5);
+}
+
+/* 2026: una piedra de cristal con la marca verde y un halo suave. */
+.glass {
+	display: grid;
+	place-items: center;
+	width: 64px;
+	aspect-ratio: 1;
+	border: 1px solid var(--gray-a5);
+	border-radius: 22px;
+	color: var(--green-9);
+	background: var(--gray-a2);
+	backdrop-filter: blur(12px);
+	box-shadow: 0 8px 24px -6px var(--green-a8);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.oneUp {
+		animation: blink 0.8s steps(1) 3;
+	}
+
+	.achievement,
+	.glass {
+		animation: pop 0.4s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+	}
+}
+
+@keyframes blink {
+	50% {
+		opacity: 0;
+	}
+}
+
+@keyframes pop {
+	from {
+		scale: 0.6;
+		opacity: 0;
+	}
+}
