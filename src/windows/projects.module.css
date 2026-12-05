@@ -7,12 +7,42 @@
 	overflow: clip;
 }
 
+/* 1994: en relieve, como las ventanas (`--raised` de `era-frames.css`). */
+.card {
+	box-shadow: var(--raised);
+}
+
+/* 2004: esquinas redondas y un brillo que cae desde arriba. */
+:global(html[data-era="2004"]) .card {
+	border: 1px solid var(--gray-a6);
+	border-radius: 10px;
+	background-image: linear-gradient(var(--gray-a4), transparent 35%);
+	box-shadow: 0 2px 6px rgb(0 0 0 / 0.2);
+}
+
+:global(html[data-era="2004"]) .screen {
+	border-radius: 6px;
+}
+
+/* 2026: cristal como la ventana, sin marco duro y con esquinas grandes. */
+:global(html[data-era="2026"]) .card {
+	border-radius: 16px;
+	background-color: var(--gray-a2);
+	box-shadow:
+		inset 0 0 0 1px var(--gray-a4),
+		inset 0 1px 0 rgb(255 255 255 / 0.08);
+}
+
+:global(html[data-era="2026"]) .screen {
+	border-radius: 10px;
+}
+
 /* Como al elegir personaje en un videojuego. Sin ratón no hay nada que señalar. */
 @media (hover: hover) {
 	.card:is(:hover, :has(:focus-visible)) {
 		/* Las cuatro esquinas del marco, con dos rayas cada una. */
 		&::before {
-			--ink: linear-gradient(var(--iris-9) 0 0) no-repeat;
+			--ink: linear-gradient(var(--accent-9) 0 0) no-repeat;
 			content: "";
 			position: absolute;
 			inset: -5px;
