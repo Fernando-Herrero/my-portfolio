@@ -148,7 +148,13 @@
 }
 
 [data-lit] .halo {
-	scale: 2;
+	scale: 2.6;
+	background-image: radial-gradient(
+		closest-side,
+		#fff6d0 10%,
+		#ffd36ea0 45%,
+		#fff0
+	);
 }
 
 /* El haz sale de la linterna (30, 13): de noche siempre, de día solo encendido. */
@@ -187,6 +193,11 @@
 		animation: sweep 8s ease-in-out infinite paused;
 	}
 
+	/* Con el barco al lado, el resplandor late despacio. */
+	[data-lit] .halo {
+		animation: glow 1.5s ease-in-out infinite alternate;
+	}
+
 	[data-awake] .beam {
 		animation-play-state: running;
 	}
@@ -206,6 +217,12 @@
 }
 
 /* Visto de lado, el haz que gira se encoge y sale por el otro lado. */
+@keyframes glow {
+	to {
+		opacity: 0.55;
+	}
+}
+
 @keyframes sweep {
 	50% {
 		scale: 1 1;

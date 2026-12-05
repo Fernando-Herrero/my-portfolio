@@ -80,6 +80,28 @@
 	scale: 1.7;
 }
 
+/* El halo de cristal: un aro de luz alrededor de la lámpara con el barco al lado. */
+.halo::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border: 1.5px solid rgb(240 160 60 / 0.9);
+	border-radius: 50%;
+	box-shadow:
+		0 0 12px rgb(255 210 120 / 0.6),
+		inset 0 0 8px rgb(255 255 255 / 0.5);
+	opacity: 0;
+}
+
+/* De noche, blanco como el cristal; de día no se vería sobre el cielo claro. */
+:global(.dark) .halo::after {
+	border: 1px solid rgb(255 240 210 / 0.9);
+}
+
+[data-lit] .halo::after {
+	opacity: 1;
+}
+
 /* Motas de polvo que flotan dentro del haz. */
 .motes {
 	position: absolute;
@@ -136,6 +158,11 @@
 			scale 1s;
 	}
 
+	/* El aro se abre una y otra vez desde la lámpara. */
+	[data-lit] .halo::after {
+		animation: ripple 2s ease-out infinite;
+	}
+
 	/* Todo está en pausa hasta que se despierta el mar. */
 	:global([data-awake]) :is(.halo, .beam, .motes) {
 		animation-play-state: running;
@@ -156,6 +183,17 @@
 	to {
 		opacity: 0.6;
 		transform: scale(0.85);
+	}
+}
+
+@keyframes ripple {
+	from {
+		opacity: 1;
+		scale: 0.6;
+	}
+	to {
+		opacity: 0;
+		scale: 2.2;
 	}
 }
 
