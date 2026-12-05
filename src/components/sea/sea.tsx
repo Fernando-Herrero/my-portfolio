@@ -2,8 +2,8 @@
 
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
-import * as ERA_2004 from "./sea-2004";
-import * as ERA_2026 from "./sea-2026";
+import * as ERA_2004 from "./2004/sea-2004";
+import * as ERA_2026 from "./2026/sea-2026";
 
 import boatStyles from "./sea-boat.module.css";
 import { HEROES } from "./sea-heroes";

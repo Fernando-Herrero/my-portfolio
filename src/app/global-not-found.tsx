@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { Root } from "@/components/root";
-import { Window } from "@/components/window";
+import { Window } from "@/components/desktop/window";
 
 export const metadata: Metadata = { title: "Error 404 · Fernando Herrero" };
 

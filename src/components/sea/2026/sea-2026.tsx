@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
-import type { Part } from "./sea";
+import type { Part } from "../sea";
+import art from "./sea-2026-art.module.css";
 import sea from "./sea-2026-water.module.css";
 import styles from "./sea-2026.module.css";
 
@@ -61,11 +62,11 @@ export const ART: Partial<Record<Part, ReactNode>> = {
 	),
 	light: (
 		<>
-			<span className={sea.beam}>
-				<span className={sea.motes} />
+			<span className={art.beam}>
+				<span className={art.motes} />
 			</span>
-			<span className={sea.halo} />
-			<svg className={sea.tower} width="60" height="56" viewBox="0 0 60 56">
+			<span className={art.halo} />
+			<svg className={art.tower} width="60" height="56" viewBox="0 0 60 56">
 				<defs>
 					<clipPath id="s26-tower">
 						<path d={TOWER} />
@@ -76,28 +77,28 @@ export const ART: Partial<Record<Part, ReactNode>> = {
 						<stop offset="1" stopColor="#1c1d3a" stopOpacity="0.25" />
 					</linearGradient>
 				</defs>
-				<path className={sea.rock} d="M4 56Q6 46 18 46H42Q54 46 56 56Z" />
-				<path className={sea.wall} d={TOWER} />
-				<g className={sea.stripe} clipPath="url(#s26-tower)">
+				<path className={art.rock} d="M4 56Q6 46 18 46H42Q54 46 56 56Z" />
+				<path className={art.wall} d={TOWER} />
+				<g className={art.stripe} clipPath="url(#s26-tower)">
 					<rect y="25" width="60" height="6" />
 					<rect y="37" width="60" height="6" />
 				</g>
 				<path d={TOWER} fill="url(#s26-round)" />
-				<rect className={sea.lamp} x="24" y="7" width="12" height="9" rx="3" />
+				<rect className={art.lamp} x="24" y="7" width="12" height="9" rx="3" />
 				<rect
-					className={sea.roof}
+					className={art.roof}
 					x="19"
 					y="16"
 					width="22"
 					height="3"
 					rx="1.5"
 				/>
-				<path className={sea.roof} d="M22 8Q30 -1 38 8Z" />
+				<path className={art.roof} d="M22 8Q30 -1 38 8Z" />
 			</svg>
 		</>
 	),
 	boat: (
-		<svg className={sea.boat} width="64" height="56" viewBox="0 0 64 56">
+		<svg className={art.boat} width="64" height="56" viewBox="0 0 64 56">
 			<defs>
 				<radialGradient id="s26-shadow">
 					<stop offset="0" stopColor="#14143c" stopOpacity="0.45" />
@@ -110,11 +111,11 @@ export const ART: Partial<Record<Part, ReactNode>> = {
 			</defs>
 			{/* Una sombra larga y suave en vez del reflejo. */}
 			<ellipse cx="32" cy="51" rx="31" ry="4" fill="url(#s26-shadow)" />
-			<path className={sea.sail} d="M28 6Q15 24 7 39H28Z" />
-			<path className={sea.sail} d="M33 11Q45 25 51 37H33Z" />
-			<path className={sea.mast} d="M30.5 4V42" />
-			<path className={sea.flag} d="M31 4L39 6.5L31 9Z" />
-			<path className={sea.hull} d="M4 41H60Q57 51 47 52H16Q7 51 4 41Z" />
+			<path className={art.sail} d="M28 6Q15 24 7 39H28Z" />
+			<path className={art.sail} d="M33 11Q45 25 51 37H33Z" />
+			<path className={art.mast} d="M30.5 4V42" />
+			<path className={art.flag} d="M31 4L39 6.5L31 9Z" />
+			<path className={art.hull} d="M4 41H60Q57 51 47 52H16Q7 51 4 41Z" />
 		</svg>
 	),
 };

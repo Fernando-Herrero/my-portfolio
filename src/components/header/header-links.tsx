@@ -9,7 +9,7 @@ import {
 import { Button, DropdownMenu, Flex, IconButton } from "@radix-ui/themes";
 import Link from "next/link";
 
-import { EraItems, EraMenu } from "@/components/era-menu";
+import { EraItems, EraMenu } from "@/components/header/era-menu";
 import { href, type Lang } from "@/i18n";
 import { useLang } from "@/use-lang";
 

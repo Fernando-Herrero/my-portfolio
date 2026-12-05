@@ -9,8 +9,8 @@ import {
 	Text,
 } from "@radix-ui/themes";
 
-import { ThemeToggle } from "@/components/theme-toggle";
-import { Window } from "@/components/window";
+import { ThemeToggle } from "@/components/header/theme-toggle";
+import { Window } from "@/components/desktop/window";
 
 const COLORS = [
 	{ name: "Fondo", value: "var(--desktop)" },

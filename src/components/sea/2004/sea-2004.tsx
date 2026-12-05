@@ -1,6 +1,6 @@
 import { type ReactNode, useId } from "react";
 
-import type { Part } from "./sea";
+import type { Part } from "../sea";
 import art from "./sea-2004-art.module.css";
 import styles from "./sea-2004.module.css";
 

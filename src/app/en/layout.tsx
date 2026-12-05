@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import type { PropsWithChildren } from "react";
 
-import { Boot } from "@/components/boot";
-import { Desktop } from "@/components/desktop";
+import { Boot } from "@/components/boot/boot";
+import { Desktop } from "@/components/desktop/desktop";
 import { Root } from "@/components/root";
-import { Sea } from "@/components/sea";
+import { Sea } from "@/components/sea/sea";
 
 export const metadata: Metadata = {
 	// Las direcciones de la imagen al compartir tienen que ser completas.

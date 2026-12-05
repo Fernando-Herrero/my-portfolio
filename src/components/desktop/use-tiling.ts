@@ -6,7 +6,7 @@ import {
 	useState,
 } from "react";
 
-import { type Tiles, tileWindows } from "@/components/tile";
+import { type Tiles, tileWindows } from "@/components/desktop/tile";
 import { WINDOWS } from "@/windows/windows";
 
 /** Dónde va cada ventana abierta. `moved` son los sitios donde las soltó la persona. */

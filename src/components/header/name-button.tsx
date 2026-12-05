@@ -3,7 +3,7 @@
 import { FloppyDiskIcon } from "@phosphor-icons/react";
 import { useState } from "react";
 
-import styles from "@/components/name-button.module.css";
+import styles from "@/components/header/name-button.module.css";
 
 const NAME = "Fernando Herrero";
 

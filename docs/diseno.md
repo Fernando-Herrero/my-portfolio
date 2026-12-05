@@ -7,7 +7,7 @@ Los nombres (Escritorio, Ventana, Barra, Arranque) están definidos en `CONTEXT.
 Hola, LogPose, Proyectos, Experiencia, Tecnologías, Sobre mí y Contacto.
 
 - Cada ventana es una `section` con título y enlace propio. No se usa `Dialog`: bloquea el resto de la página.
-- Cada ventana se abre en su sitio de siempre. Si taparía a otra, las demás se apartan lo justo, deslizándose (`src/components/tile.ts`), y vuelven a su sitio cuando queda libre. Si no caben todas, la que hace más que no se usa se queda detrás. Al soltar una ventana, las que tapa se apartan igual. Al abrir otra, las movidas a mano se quedan donde están.
+- Cada ventana se abre en su sitio de siempre. Si taparía a otra, las demás se apartan lo justo, deslizándose (`src/components/desktop/tile.ts`), y vuelven a su sitio cuando queda libre. Si no caben todas, la que hace más que no se usa se queda detrás. Al soltar una ventana, las que tapa se apartan igual. Al abrir otra, las movidas a mano se quedan donde están.
 - Arrastrar es opcional. Todo se puede hacer con clic y con teclado.
 - En móvil vertical van escalonadas: de las de detrás solo se ve el título, con su X, y la barra se queda en iconos. Si la pantalla es muy estrecha (letra grande) o el móvil está tumbado, solo se ve la de delante.
 - LogPose tiene más peso que cualquier otro proyecto.
@@ -17,7 +17,7 @@ Hola, LogPose, Proyectos, Experiencia, Tecnologías, Sobre mí y Contacto.
 ## Aspecto
 
 - Color principal `iris`. Fondo gris claro o gris grafito, según el modo del ordenador. Si se cambia, se recuerda.
-- El fondo del escritorio es un mar en píxeles (`src/components/sea*`): de noche en modo oscuro y amaneciendo en claro, con luna o sol, nubes, un faro y un velero a la deriva. Es decorativo y queda detrás de todo.
+- El fondo del escritorio es un mar en píxeles (`src/components/sea/`): de noche en modo oscuro y amaneciendo en claro, con luna o sol, nubes, un faro y un velero a la deriva. Es decorativo y queda detrás de todo.
   - Al señalar o enfocar «Ver LogPose», el barco navega al faro. Al pulsarlo se abre la ventana LogPose. La web de LogPose no se enlaza hasta que su servidor esté publicado.
   - Las flechas manejan el barco si el foco no las necesita, y al pulsarlo salta; otra pulsación en el aire es un mortal. Al pulsar el faro, su luz late dos veces; al pulsar el cielo pasa una estrella fugaz o, de día, unas gaviotas, y al pulsar el agua se asoma un personaje de anime o videojuego, cada vez el siguiente (`sea-heroes.ts`). Con pantalla táctil, ni las flechas ni estas pulsaciones actúan y las ventanas no se arrastran. Al llegar al faro, su luz crece y «Ver LogPose» late unos segundos.
   - Nada se mueve solo más de 5 s; con «reducir movimiento», todo quieto y los cambios de golpe.
