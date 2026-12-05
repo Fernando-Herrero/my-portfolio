@@ -44,7 +44,7 @@ export function Window({
 				px="3"
 				py="2"
 				data-titlebar
-				className={`text-white ${isActive ? "bg-iris-9" : "bg-gray-11 dark:bg-gray-8"} ${onTitlePointerDown ? "select-none sm:cursor-grab" : ""}`}
+				className={`text-white ${isActive ? "bg-accent-9" : "bg-gray-11 dark:bg-gray-8"} ${onTitlePointerDown ? "select-none sm:cursor-grab" : ""}`}
 				onPointerDown={onTitlePointerDown}
 			>
 				<Heading id={titleId} as={titleAs} size="2">

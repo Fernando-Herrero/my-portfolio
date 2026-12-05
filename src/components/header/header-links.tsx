@@ -69,7 +69,7 @@ export function HeaderLinks({ active }: { active: string }) {
 					<Link
 						href={href(lang, "contacto")}
 						aria-current={active === "contacto" ? "page" : undefined}
-						className="aria-[current]:bg-iris-9 aria-[current]:text-white"
+						className="aria-[current]:bg-accent-9 aria-[current]:text-white"
 					>
 						<EnvelopeSimpleIcon aria-hidden />
 						{text.contact}

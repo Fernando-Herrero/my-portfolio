@@ -58,7 +58,7 @@ html[data-era="2004"] {
 	);
 
 	[data-frame] {
-		--frame: var(--iris-9);
+		--frame: var(--accent-9);
 
 		overflow: clip;
 		border: 3px solid var(--frame);
@@ -96,7 +96,7 @@ html[data-era="2004"] {
 		border-radius: 8px;
 		padding: 2px;
 		color: white;
-		background: var(--gel) var(--iris-9);
+		background: var(--gel) var(--accent-9);
 		box-shadow: 0 2px 6px rgb(0 0 0 / 0.3);
 	}
 

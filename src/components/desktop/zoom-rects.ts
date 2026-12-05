@@ -35,9 +35,9 @@ export function zoomRects(from: Element, to: Element) {
 	frame.className = "pointer-events-none fixed z-1 border-2 border-gray-10";
 	if (era === "2004")
 		Object.assign(frame.style, {
-			borderColor: "var(--iris-8)",
+			borderColor: "var(--blue-8)",
 			borderRadius: "8px",
-			background: "var(--iris-a3)",
+			background: "var(--blue-a3)",
 		});
 	document.body.append(frame);
 

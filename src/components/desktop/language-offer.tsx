@@ -49,7 +49,7 @@ export function LanguageOffer({ active }: { active: string }) {
 			align="center"
 			gap="3"
 			px="4"
-			className="bg-iris-3"
+			className="bg-accent-3"
 			asChild
 		>
 			<aside lang={offer.lang} aria-label={offer.text}>

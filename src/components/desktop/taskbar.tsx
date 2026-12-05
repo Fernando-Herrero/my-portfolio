@@ -35,7 +35,7 @@ export function Taskbar({ active }: { active: string }) {
 									<Link
 										href={href(lang, slug)}
 										aria-current={slug === active ? "page" : undefined}
-										className="flex flex-col items-center gap-1 px-3 py-2 max-sm:py-2.5 short:flex-row text-xs whitespace-nowrap hover:bg-gray-4 aria-[current]:bg-iris-9 aria-[current]:text-white"
+										className="flex flex-col items-center gap-1 px-3 py-2 max-sm:py-2.5 short:flex-row text-xs whitespace-nowrap hover:bg-gray-4 aria-[current]:bg-accent-9 aria-[current]:text-white"
 									>
 										<Icon aria-hidden size={24} weight={weight} />
 										<span className="max-sm:sr-only">
