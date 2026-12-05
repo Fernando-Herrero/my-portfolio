@@ -1,11 +1,32 @@
 "use client";
 
-import { FloppyDiskIcon } from "@phosphor-icons/react";
+import { SparkleIcon } from "@phosphor-icons/react";
 import { useState } from "react";
 
 import styles from "@/components/header/name-button.module.css";
+import { Sprite } from "@/components/sea/sea-sprite";
 
 const NAME = "Fernando Herrero";
+
+// Disquete de 3,5" en píxeles; los colores, en `name-button.module.css`.
+const FLOPPY = [
+	"kkkkkkkkkkkkkk..",
+	"kkkmmmmmmmmkkkk.",
+	"kkkmmmmhhmmkkkkk",
+	"kkkmmmmhhmmkkkkk",
+	"kkkmmmmhhmmkkkkk",
+	"kkkmmmmmmmmkkkkk",
+	"kkkkkkkkkkkkkkkk",
+	"kkkkkkkkkkkkkkkk",
+	"kkwwwwwwwwwwwwkk",
+	"kkwllllllllllwkk",
+	"kkwwwwwwwwwwwwkk",
+	"kkwllllllllllwkk",
+	"kkwwwwwwwwwwwwkk",
+	"kkwwwwwwwwwwwwkk",
+	"kkwwwwwwwwwwwwkk",
+	"kkkkkkkkkkkkkkkk",
+];
 
 export function NameButton() {
 	const [presses, setPresses] = useState(0);
@@ -26,9 +47,18 @@ export function NameButton() {
 				aria-hidden
 				className={`flex items-center gap-2 whitespace-pre ${presses ? styles.play : ""} ${isBonus ? styles.bonus : ""}`}
 			>
-				<FloppyDiskIcon size={32} weight="duotone" className="text-iris-11" />
+				{/* Lo que se guardaba en cada época: un disquete, un CD y una piedra de cristal. */}
+				<span className={styles.disk}>
+					<span data-only="1994">
+						<Sprite art={FLOPPY} colors={styles} />
+					</span>
+					<span data-only="2004" className={styles.cd} />
+					<span data-only="2026" className={styles.glass}>
+						<SparkleIcon size={20} weight="fill" />
+					</span>
+				</span>
 				{/* Letra a letra solo para la vista: el lector lee el nombre del botón. */}
-				<span>
+				<span className={styles.letters}>
 					{[...NAME].map((letter, index) => (
 						<span
 							key={index}

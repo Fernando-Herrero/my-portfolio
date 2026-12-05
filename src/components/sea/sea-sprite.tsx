@@ -79,7 +79,14 @@ export const GULLS = [
 	".........g..g..g",
 ];
 
-export function Sprite({ art }: { art: string[] }) {
+// `colors`: otra paleta, con una clase por letra, para dibujos fuera del mar.
+export function Sprite({
+	art,
+	colors = styles,
+}: {
+	art: string[];
+	colors?: Record<string, string>;
+}) {
 	const [{ length: columns } = ""] = art;
 
 	return (
@@ -97,7 +104,7 @@ export function Sprite({ art }: { art: string[] }) {
 						y={y}
 						width={run.length}
 						height="1"
-						className={styles[run.charAt(0)]}
+						className={colors[run.charAt(0)]}
 					/>
 				)),
 			)}
