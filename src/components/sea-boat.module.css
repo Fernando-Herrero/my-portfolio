@@ -213,3 +213,9 @@
 .Z {
 	fill: #a98bf5;
 }
+
+/* El halo de píxeles es de 1994: las otras épocas traen el suyo. */
+:global(html:is([data-era="2004"], [data-era="2026"])) .light::before,
+:global(html:is([data-era="2004"], [data-era="2026"])) .light::after {
+	display: none;
+}

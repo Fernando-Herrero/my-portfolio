@@ -1,0 +1,302 @@
+/* El mar de 2026: olas translúcidas, el faro con su haz y el barco. Solo se mueve con el mar despierto. */
+
+/* El faro: una torre lisa, un halo que respira y un cono de luz que barre despacio. */
+.tower {
+	--wall: #f7f7fc;
+	--rock: #5c6079;
+	--roof: #3a3c58;
+}
+
+:global(.dark) .tower {
+	--wall: #cfd1e6;
+	--rock: #2a2c44;
+	--roof: #1e1f35;
+}
+
+.wall {
+	fill: var(--wall);
+}
+.stripe {
+	fill: var(--iris-9);
+}
+.rock {
+	fill: var(--rock);
+}
+.roof {
+	fill: var(--roof);
+}
+.lamp {
+	fill: #ffd57a;
+}
+
+.halo,
+.beam {
+	position: absolute;
+	z-index: -1;
+}
+
+.halo {
+	top: -13px;
+	left: 6px;
+	width: 48px;
+	height: 48px;
+	background: radial-gradient(
+		closest-side,
+		rgb(255 210 120 / 0.8),
+		transparent
+	);
+}
+
+/* Un abanico de luz desde la lámpara hacia el mar abierto, más tenue cuanto más lejos. */
+.beam {
+	--beam: rgb(255 220 150 / 0.55);
+
+	top: -69px;
+	right: 30px;
+	width: min(44vw, 480px);
+	height: 160px;
+	opacity: 0.35;
+	background: conic-gradient(
+		from 260deg at 100% 50%,
+		transparent,
+		var(--beam) 8deg 12deg,
+		transparent 20deg
+	);
+	mask: linear-gradient(to left, #000 10%, transparent);
+	transform-origin: 100% 50%;
+	rotate: -3deg;
+}
+
+:global(.dark) .beam {
+	opacity: 0.6;
+}
+
+[data-lit] .beam {
+	opacity: 1;
+	scale: 1.3 1.15;
+}
+
+[data-lit] .halo {
+	scale: 1.7;
+}
+
+/* Motas de polvo que flotan dentro del haz. */
+.motes {
+	position: absolute;
+	top: 50%;
+	right: 18%;
+	width: 2px;
+	height: 2px;
+	border-radius: 50%;
+	color: rgb(255 236 190 / 0.9);
+	box-shadow:
+		-20px -6px,
+		-46px 8px,
+		-70px -2px 1px,
+		-96px 12px 1px;
+}
+
+/* El mar: degradado de profundidad, bruma en el horizonte y tres capas de olas translúcidas. */
+.water {
+	--haze: rgb(255 214 196 / 0.7);
+	--near: var(--iris-6);
+	--deep: var(--iris-8);
+	--swell: rgb(50 50 160 / 0.12);
+	--crest: rgb(255 255 255 / 0.55);
+	--path: rgb(255 205 150 / 0.6);
+
+	position: absolute;
+	inset: 0;
+	overflow: clip;
+	background:
+		linear-gradient(var(--haze), transparent 14%),
+		linear-gradient(var(--near), var(--deep));
+}
+
+:global(.dark) .water {
+	--haze: rgb(120 110 230 / 0.25);
+	--near: var(--iris-3);
+	--deep: #0b0b16;
+	--swell: rgb(4 4 18 / 0.3);
+	--crest: rgb(170 175 255 / 0.22);
+	--path: rgb(215 220 255 / 0.22);
+}
+
+/* El camino de luz bajo el sol o la luna (mismo `left` que el disco). */
+.path {
+	position: absolute;
+	top: 0;
+	left: calc(round(12%, 4px) + 32px);
+	width: 180px;
+	height: 80%;
+	translate: -50%;
+	background: radial-gradient(
+		ellipse 50% 100% at 50% 0,
+		var(--path),
+		transparent
+	);
+}
+
+/* El reflejo del faro, bajo la lámpara. */
+.reflection {
+	position: absolute;
+	top: 0;
+	right: calc(var(--light-x) + 16px);
+	width: 28px;
+	height: 90px;
+	opacity: 0.6;
+	background: radial-gradient(
+		ellipse closest-side,
+		rgb(255 210 120 / 0.8),
+		transparent
+	);
+}
+
+:global(.dark) .reflection {
+	opacity: 1;
+}
+
+.wave {
+	--top: 3%;
+
+	position: absolute;
+	top: var(--top);
+	left: 0;
+	width: calc(100% + 720px);
+	height: calc(100% - var(--top));
+}
+
+.wave:nth-of-type(2) {
+	--top: 26%;
+
+	animation-duration: 60s;
+}
+
+.wave:nth-of-type(3) {
+	--top: 56%;
+
+	animation-duration: 40s;
+}
+
+.swell {
+	fill: var(--swell);
+}
+
+.crest {
+	fill: none;
+	stroke: var(--crest);
+	stroke-width: 1.5;
+}
+
+/* El barco: casco redondo con el color del sitio y velas lisas. */
+.hull {
+	fill: var(--iris-9);
+}
+.sail {
+	fill: url(#s26-sail);
+}
+.mast {
+	stroke: var(--iris-12);
+	stroke-width: 1.5;
+	stroke-linecap: round;
+}
+.flag {
+	fill: var(--amber-9);
+}
+
+:global(.dark) .sail {
+	opacity: 0.85;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.halo {
+		animation: breathe 3s ease-in-out infinite alternate paused;
+	}
+
+	.beam {
+		animation: sweep 12s ease-in-out infinite alternate paused;
+	}
+
+	.motes {
+		animation: float 7s linear infinite paused;
+	}
+
+	.reflection {
+		animation: shimmer 2.4s ease-in-out infinite alternate paused;
+	}
+
+	.wave {
+		animation: roll 90s linear infinite paused;
+	}
+
+	.halo,
+	.beam {
+		transition:
+			opacity 1s,
+			scale 1s;
+	}
+
+	/* Todo está en pausa hasta que se despierta el mar. */
+	:global([data-awake]) :is(.halo, .beam, .motes, .reflection, .wave) {
+		animation-play-state: running;
+	}
+
+	/* Gana a los pasos de 1994 (`sea-boat.module.css`): el giro y el vaivén, suaves. */
+	[data-only] > .boat {
+		transition: scale 0.5s ease-in-out;
+	}
+
+	/* Termina, como el vaivén de 1994: su `animationend` es lo que vuelve a dormir el mar. */
+	:global([data-awake]) [data-only] > .boat {
+		animation: rock 1.25s ease-in-out 4;
+	}
+}
+
+@keyframes breathe {
+	to {
+		opacity: 0.6;
+		transform: scale(0.85);
+	}
+}
+
+@keyframes sweep {
+	to {
+		rotate: 3deg;
+	}
+}
+
+@keyframes float {
+	from {
+		opacity: 0;
+	}
+	30% {
+		opacity: 1;
+	}
+	to {
+		opacity: 0;
+		transform: translate(-36px, -10px);
+	}
+}
+
+@keyframes shimmer {
+	to {
+		scale: 0.7 1;
+	}
+}
+
+@keyframes roll {
+	to {
+		translate: -720px;
+	}
+}
+
+@keyframes rock {
+	25% {
+		translate: 0 -2px;
+		rotate: -2deg;
+	}
+	75% {
+		translate: 0 2px;
+		rotate: 2deg;
+	}
+}

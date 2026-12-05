@@ -6,12 +6,16 @@ import type { PropsWithChildren } from "react";
 
 import type { Lang } from "@/i18n";
 
+const ERA = `try{document.documentElement.dataset.era=localStorage.getItem("era")||"1994"}catch{}`;
+
 // Cada idioma tiene su layout raíz: así `<html lang>` sale bien ya en el HTML.
 export function Root({ lang, children }: PropsWithChildren<{ lang: Lang }>) {
 	return (
 		// next-themes pone la clase del modo en <html> antes de que React arranque.
 		<html lang={lang} suppressHydrationWarning>
 			<body>
+				{/* La época del fondo, antes de pintar: si no, se vería un momento la de 1994. */}
+				<script dangerouslySetInnerHTML={{ __html: ERA }} />
 				<ThemeProvider attribute="class">
 					<Theme
 						accentColor="iris"

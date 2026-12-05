@@ -24,3 +24,10 @@
 	background: radial-gradient(var(--gray-a5) 1px, transparent 1px) 0 0 / 6px 6px
 		var(--desktop);
 }
+
+/* Lo que solo se ve en una época del fondo (`use-era.ts`). Sin época, 1994. */
+html:not([data-era="2004"]) [data-only="2004"],
+html:not([data-era="2026"]) [data-only="2026"],
+html:is([data-era="2004"], [data-era="2026"]) [data-only="1994"] {
+	display: none;
+}

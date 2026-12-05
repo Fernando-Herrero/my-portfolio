@@ -1,6 +1,12 @@
 import { type RefObject, useEffect, useState } from "react";
 
 /** Al pulsar el barco, salta, y si se pulsa otra vez en el aire da un mortal; al pulsar el faro, destella; al pulsar el cielo pasa una estrella o unas gaviotas, y al pulsar el agua se asoma un personaje, cada vez el siguiente. */
+// Cada pieza trae un dibujo por época (`Art` en `sea.tsx`): el que se ve es el que tiene caja.
+const shown = (piece: Element | null) =>
+	[...(piece?.querySelectorAll(":scope > * > *") ?? [])].find(
+		(drawing) => drawing.getClientRects().length > 0,
+	);
+
 export function useTricks(
 	boat: RefObject<HTMLElement | null>,
 	light: RefObject<HTMLElement | null>,
@@ -36,7 +42,7 @@ export function useTricks(
 				);
 			};
 
-			const drawing = boat.current?.firstElementChild;
+			const drawing = shown(boat.current);
 			if (drawing && isOn(drawing)) {
 				const { translate, rotate } = getComputedStyle(drawing);
 				trick = drawing.animate(
@@ -48,12 +54,26 @@ export function useTricks(
 						: { translate: ["0 0", "0 -72px", "0 0", "0 -20px", "0 0"] },
 					{ duration: 900, easing: "steps(18)" },
 				);
-			} else if (isOn(light.current)) {
-				// Dos pulsos lentos: un parpadeo rápido puede sentar mal.
-				light.current?.animate(
-					{ opacity: [1, 1], scale: [1, 2, 1, 2, 1] },
-					{ duration: 2400, easing: "steps(24)", pseudoElement: "::after" },
-				);
+			} else if (light.current && isOn(light.current)) {
+				// Dos pulsos lentos: un parpadeo rápido puede sentar mal. El halo de píxeles es de 1994; las otras épocas brillan enteras.
+				if (document.documentElement.dataset.era === "1994")
+					light.current.animate(
+						{ opacity: [1, 1], scale: [1, 2, 1, 2, 1] },
+						{ duration: 2400, easing: "steps(24)", pseudoElement: "::after" },
+					);
+				else
+					light.current.animate(
+						{
+							filter: [
+								"none",
+								"brightness(1.6)",
+								"none",
+								"brightness(1.6)",
+								"none",
+							],
+						},
+						{ duration: 2400 },
+					);
 			} else if (flyer.current && isOn(flyer.current.parentElement)) {
 				flyer.current.style.left = `${clientX}px`;
 				flyer.current.style.top = `${clientY}px`;
@@ -64,16 +84,18 @@ export function useTricks(
 					},
 					{ duration: 1600, easing: "steps(32)" },
 				);
-				// El aleteo de las gaviotas.
-				flyer.current.lastElementChild?.animate(
-					{ scale: ["1 1", "1 -1"] },
-					{
-						duration: 200,
-						iterations: 8,
-						direction: "alternate",
-						easing: "steps(2, jump-none)",
-					},
-				);
+				// El aleteo de las gaviotas de 1994.
+				flyer.current
+					.querySelector('[data-only="1994"] > :last-child')
+					?.animate(
+						{ scale: ["1 1", "1 -1"] },
+						{
+							duration: 200,
+							iterations: 8,
+							direction: "alternate",
+							easing: "steps(2, jump-none)",
+						},
+					);
 			} else {
 				setDip(({ count }) => ({ count: count + 1, x: clientX, y: clientY }));
 			}

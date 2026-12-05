@@ -1,6 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
+
+import * as ERA_2004 from "./sea-2004";
+import * as ERA_2026 from "./sea-2026";
 
 import boatStyles from "./sea-boat.module.css";
 import { HEROES } from "./sea-heroes";
@@ -19,6 +22,25 @@ import {
 import { useSteer } from "./sea-steer";
 import { useTricks } from "./sea-tricks";
 import styles from "./sea.module.css";
+
+export type Part = "disc" | "cloud" | "flyer" | "light" | "boat";
+
+// Cada pieza, dibujada en su época: el CSS de `globals.css` deja ver solo la de la época elegida.
+function Art({ part, children }: { part: Part; children: ReactNode }) {
+	return (
+		<>
+			<span data-only="1994" className="contents">
+				{children}
+			</span>
+			<span data-only="2004" className="contents">
+				{ERA_2004.ART[part]}
+			</span>
+			<span data-only="2026" className="contents">
+				{ERA_2026.ART[part]}
+			</span>
+		</>
+	);
+}
 
 export function Sea() {
 	const boat = useRef<HTMLDivElement>(null);
@@ -57,29 +79,48 @@ export function Sea() {
 			onTransitionRun={() => setIsAwake(true)}
 		>
 			<div className={styles.sky}>
+				{/* En un `span`: así no cuentan para el `nth-of-type` de las nubes. */}
+				<span className="contents">
+					<ERA_2004.Sky />
+					<ERA_2026.Sky />
+				</span>
 				<div className={skyStyles.disc}>
-					<Sprite art={DISC} />
+					<Art part="disc">
+						<Sprite art={DISC} />
+					</Art>
 				</div>
 				<div className={skyStyles.cloud}>
-					<Sprite art={CLOUD} />
+					<Art part="cloud">
+						<Sprite art={CLOUD} />
+					</Art>
 				</div>
 				<div className={skyStyles.cloud}>
-					<Sprite art={CLOUD} />
+					<Art part="cloud">
+						<Sprite art={CLOUD} />
+					</Art>
 				</div>
 				<div className={skyStyles.cloud}>
-					<Sprite art={CLOUD} />
+					<Art part="cloud">
+						<Sprite art={CLOUD} />
+					</Art>
 				</div>
-				<div className={styles.ramp} />
-				<div className={styles.ramp} />
+				<div data-only="1994" className={styles.ramp} />
+				<div data-only="1994" className={styles.ramp} />
 				<div ref={flyer} className={skyStyles.flyer}>
-					<Sprite art={STAR} />
-					<Sprite art={GULLS} />
+					<Art part="flyer">
+						<Sprite art={STAR} />
+						<Sprite art={GULLS} />
+					</Art>
 				</div>
 			</div>
 			<div className={styles.water}>
-				<div className={styles.ramp} />
-				<div className={styles.ramp} />
-				<div className={styles.glints} />
+				<span className="contents">
+					<ERA_2004.Water />
+					<ERA_2026.Water />
+				</span>
+				<div data-only="1994" className={styles.ramp} />
+				<div data-only="1994" className={styles.ramp} />
+				<div data-only="1994" className={styles.glints} />
 				{hero && (
 					<div
 						// Otra clave, otro elemento: la animación empieza de nuevo.
@@ -93,12 +134,17 @@ export function Sea() {
 					</div>
 				)}
 				<div ref={light} className={boatStyles.light}>
-					<Sprite art={LIGHTHOUSE} />
+					<Art part="light">
+						<Sprite art={LIGHTHOUSE} />
+					</Art>
 				</div>
 				<div ref={boat} className={boatStyles.boat}>
-					<Sprite art={BOAT} />
+					<Art part="boat">
+						<Sprite art={BOAT} />
+					</Art>
 				</div>
 			</div>
+			<div data-only="1994" className={styles.scanlines} />
 		</div>
 	);
 }

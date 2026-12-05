@@ -179,3 +179,19 @@
 		translate: -192px;
 	}
 }
+
+/* Las estrellas y el reflejo del faro son de píxeles: las otras épocas traen los suyos. */
+:global(html:is([data-era="2004"], [data-era="2026"])) .sky::before,
+:global(html:is([data-era="2004"], [data-era="2026"])) .water::before {
+	display: none;
+}
+
+/* Las rayas de una pantalla de tubo, encima de toda la escena de 1994: una cada dos píxeles de la escena. */
+.scanlines {
+	position: absolute;
+	inset: 0;
+	background: repeating-linear-gradient(
+		transparent 0 4px,
+		rgb(0 0 0 / 0.06) 4px 8px
+	);
+}
