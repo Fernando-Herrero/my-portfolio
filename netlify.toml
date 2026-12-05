@@ -18,3 +18,9 @@ Content-Type = "image/png"
 for = "/en/opengraph-image"
 [headers.values]
 Content-Type = "image/png"
+
+# La 404 en inglés para lo que falte bajo /en. Si la página existe, Netlify la sirve y esto no se aplica.
+[[redirects]]
+from = "/en/*"
+to = "/en/404.html"
+status = 404

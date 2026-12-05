@@ -17,13 +17,13 @@ const TEXT = {
 	es: {
 		cv: "/cv-fernando-herrero.pdf",
 		contact: "Contacto",
-		download: "Descargar CV",
+		download: "Descargar",
 		menu: "Menú",
 	},
 	en: {
 		cv: "/cv-fernando-herrero-en.pdf",
 		contact: "Contact",
-		download: "Download CV",
+		download: "Download",
 		menu: "Menu",
 	},
 };
@@ -52,7 +52,10 @@ export function HeaderLinks({ active }: { active: string }) {
 				<Button variant="outline" color="gray" asChild>
 					<a href={text.cv} download>
 						<DownloadSimpleIcon aria-hidden />
-						CV
+						{/* Entre 768 y 1024 px la cabecera no cabe en una línea con la palabra entera. */}
+						<span>
+							<span className="max-md:sr-only">{text.download} </span>CV
+						</span>
 					</a>
 				</Button>
 				<IconButton variant="outline" color="gray" asChild>
@@ -118,7 +121,7 @@ export function HeaderLinks({ active }: { active: string }) {
 					<DropdownMenu.Item asChild>
 						<a href={text.cv} download>
 							<DownloadSimpleIcon aria-hidden />
-							{text.download}
+							{text.download} CV
 						</a>
 					</DropdownMenu.Item>
 					<DropdownMenu.Item asChild>

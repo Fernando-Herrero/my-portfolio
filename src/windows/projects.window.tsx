@@ -43,7 +43,7 @@ const TEXT = {
 		logPose:
 			"My biggest project: a social network to follow One Piece episode by episode and share it with other fans.",
 		screenshot: "Screenshot of",
-		codeOf: "See code of",
+		codeOf: "View code for",
 		newWindow: "(opens a new window)",
 		see: "See",
 	},

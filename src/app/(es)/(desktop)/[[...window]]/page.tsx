@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { alternates } from "@/i18n";
 import { WINDOWS } from "@/windows/windows";
 
 type Props = PageProps<"/[[...window]]">;
@@ -14,7 +15,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 	const slug = (await params).window?.[0] ?? "";
 	const current = WINDOWS.find((item) => item.slug === slug);
 
-	return current ? { title: `${current.title.es} · Fernando Herrero` } : {};
+	return current
+		? {
+				title: `${current.title.es} · Fernando Herrero`,
+				alternates: alternates(slug),
+			}
+		: {};
 }
 
 // Las ventanas las pinta el escritorio, que sigue montado al cambiar de dirección.
